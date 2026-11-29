@@ -367,7 +367,10 @@
     @media (max-width: 640px) {
       .nav-inner { padding: 0 16px; }
       .nav-name { font-size: 1rem; }
-      .nav-sections a { padding: 0.3rem 0.45rem; font-size: 0.8rem; }
+      .nav-inner { gap: 0.5rem; }
+      .nav-sections { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .nav-sections::-webkit-scrollbar { display: none; }
+      .nav-sections a { padding: 0.3rem 0.3rem; font-size: 12px; white-space: nowrap; }
       .page { padding: 0 16px 3rem; }
       section { padding-top: 1.75rem; }
       .page > section:first-child { padding-top: 1.5rem; }
@@ -386,7 +389,7 @@
       .rv-step + .rv-step { border-left: 0; border-top: 1px solid var(--line); }
       .cv-list li { grid-template-columns: 1fr auto; grid-template-areas: "date loc" "text text"; padding: 6px 0; }
     }
-    @media (max-width: 400px) {
+    @media (max-width: 520px) {
       .nav-name { display: none; }
       .nav-sections { margin-left: auto; }
     }
@@ -409,6 +412,7 @@
     <div class="nav-sections">
       <a href="#about">About</a>
       <a href="#publications">Publications</a>
+      <a href="#competitions">Competitions</a>
       <a href="#education">Education</a>
       <a href="#work">Experience</a>
     </div>
@@ -572,6 +576,45 @@
     </div>
   </section>
 
+  <!-- Competitions -->
+  <section id="competitions">
+    <div class="section-head">
+      <h2>Competitions</h2>
+      <span class="section-note">results link to the official pages · click a screenshot to enlarge</span>
+    </div>
+    <div class="pub-list">
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/competitions/vcc2026.webp" data-caption="Final ranking — Virtual Cell Challenge 2026 (Arc Institute, 19 November 2026)" data-link="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up" data-link-label="Official results →" aria-label="Enlarge: Virtual Cell Challenge 2026 final ranking">
+          <img src="images/competitions/vcc2026-thumb.webp" alt="Final ranking table of the Virtual Cell Challenge 2026, with C-team in 5th place" width="640" height="292" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up" target="_blank" rel="noopener">Virtual Cell Challenge 2026</a></h3>
+          <p class="pub-authors">Arc Institute · Team <strong>C-team</strong> · Predicting the transcriptional response to 300 CRISPRi knockdowns in three cell lines, given only their unperturbed control cells.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up" target="_blank" rel="noopener">Official results</a>] [<a href="https://virtualcellchallenge.org/" target="_blank" rel="noopener">Challenge</a>]</span>
+            <span class="pub-venue">5th place of 805 teams</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/competitions/obesity-ml.webp" data-caption="Official CrunchDAO leaderboards — Obesity ML Competition, Crunch 1–3" data-link="https://www.ericandwendyschmidtcenter.org/ml-competitions/obesity-ml-competition" data-link-label="Competition page →" aria-label="Enlarge: Obesity ML Competition leaderboards">
+          <img src="images/competitions/obesity-ml-thumb.webp" alt="CrunchDAO leaderboard for Crunch 1 with team cbmr-multimodal in 3rd place" width="640" height="336" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://www.ericandwendyschmidtcenter.org/ml-competitions/obesity-ml-competition" target="_blank" rel="noopener">Obesity ML Competition: Tackling Metabolic Diseases</a></h3>
+          <p class="pub-authors">Eric and Wendy Schmidt Center at the Broad Institute &amp; CrunchDAO · Team <strong>cbmr-multimodal</strong> · Predicting how gene knockdowns change the fate of fat cells. Ranks are from the MMD leaderboards (Crunch 1–2) and the peer review (Crunch 3).</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://hub.crunchdao.com/competitions/broad-obesity-1/leaderboard" target="_blank" rel="noopener">Crunch 1</a>] [<a href="https://hub.crunchdao.com/competitions/broad-obesity-2/leaderboard" target="_blank" rel="noopener">Crunch 2</a>] [<a href="https://hub.crunchdao.com/competitions/broad-obesity-3/leaderboard" target="_blank" rel="noopener">Crunch 3</a>]</span>
+            <span class="pub-venue">Crunch 1: 3rd · Crunch 2: 8th · Crunch 3: 2nd</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
   <!-- Education -->
   <section id="education">
     <div class="section-head"><h2>Education</h2></div>
@@ -617,6 +660,8 @@
     entries.forEach(e => {
       if (e.isIntersecting) {
         navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        const bar = document.querySelector('.nav-sections'), on = bar.querySelector('a.active');
+        if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: on.offsetLeft - bar.offsetLeft - 16, behavior: 'smooth' });
       }
     });
   }, { rootMargin: '-20% 0px -70% 0px' });
@@ -916,6 +961,7 @@
       viewerImg.alt = btn.querySelector('img').alt;
       viewerCaption.textContent = btn.dataset.caption;
       viewerLink.href = btn.dataset.link;
+      viewerLink.textContent = btn.dataset.linkLabel || 'Open paper →';
       viewer.showModal();
     });
   });
