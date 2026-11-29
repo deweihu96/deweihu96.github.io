@@ -166,15 +166,15 @@
       margin-top: 1.25rem;
       border-radius: 16px;
       overflow: hidden;
-      color: #dbe7f7;
-      background: radial-gradient(120% 150% at 18% 0%, #1a3f78 0%, #0e2347 42%, #0a1830 100%);
-      box-shadow: 0 16px 36px -20px rgba(10,24,48,0.7);
+      color: var(--text);
+      background: linear-gradient(180deg, #eaf1fa 0%, #f6f9fc 100%);
+      border: 1px solid var(--line);
     }
     .rv-stage { display: none; height: clamp(250px, 30vw, 320px); }
     .rv-on .rv-stage { display: block; }
     .rv-stage canvas { display: block; width: 100%; height: 100%; }
     .rv-steps { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .rv-on .rv-steps { border-top: 1px solid rgba(255,255,255,0.09); }
+    .rv-on .rv-steps { border-top: 1px solid var(--line); }
     .rv-step {
       position: relative;
       display: block;
@@ -187,11 +187,11 @@
       cursor: pointer;
       transition: opacity 0.35s ease, background 0.2s ease;
     }
-    .rv-step + .rv-step { border-left: 1px solid rgba(255,255,255,0.09); }
+    .rv-step + .rv-step { border-left: 1px solid var(--line); }
     .rv-on .rv-step { opacity: 0.5; }
     .rv-on .rv-step.active, .rv-on .rv-step:hover { opacity: 1; }
-    .rv-step:hover { background: rgba(255,255,255,0.04); }
-    .rv-step:focus-visible { outline: 2px solid #93c5fd; outline-offset: -3px; }
+    .rv-step:hover { background: rgba(255,255,255,0.55); }
+    .rv-step:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
     .rv-step::before {
       content: "";
       position: absolute;
@@ -202,8 +202,8 @@
       background: var(--c);
     }
     .rv-num { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--c); font-variant-numeric: tabular-nums; }
-    .rv-title { display: block; margin-top: 2px; font-size: var(--fs-main); font-weight: 600; color: #fff; line-height: 1.35; }
-    .rv-desc { display: block; margin-top: 3px; font-size: var(--fs-meta); line-height: 1.45; color: #a9bdd8; }
+    .rv-title { display: block; margin-top: 2px; font-size: var(--fs-main); font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .rv-desc { display: block; margin-top: 3px; font-size: var(--fs-meta); line-height: 1.45; color: var(--muted); }
 
     /* ── Publications ── */
     .pub-list { display: flex; flex-direction: column; }
@@ -379,7 +379,7 @@
       .rv-stage { height: 270px; }
       .rv-steps { grid-template-columns: 1fr; }
       .rv-step { padding: 10px 16px 12px; }
-      .rv-step + .rv-step { border-left: 0; border-top: 1px solid rgba(255,255,255,0.09); }
+      .rv-step + .rv-step { border-left: 0; border-top: 1px solid var(--line); }
       .cv-list li { grid-template-columns: 1fr auto; grid-template-areas: "date loc" "text text"; padding: 6px 0; }
     }
     @media (max-width: 400px) {
@@ -454,17 +454,17 @@
     <figure class="research-viz" aria-label="Animated overview of my research: biological networks and multi-omics data are turned into learned representations, which are used to model cells and disease.">
       <div class="rv-stage"><canvas aria-hidden="true"></canvas></div>
       <figcaption class="rv-steps">
-        <button type="button" class="rv-step" style="--c:#5eead4">
+        <button type="button" class="rv-step" style="--c:#0d9488">
           <span class="rv-num">01</span>
           <span class="rv-title">Biological networks &amp; multi-omics</span>
           <span class="rv-desc">Protein interaction networks, proteomics and metabolomics at population scale</span>
         </button>
-        <button type="button" class="rv-step" style="--c:#60a5fa">
+        <button type="button" class="rv-step" style="--c:#2563eb">
           <span class="rv-num">02</span>
           <span class="rv-title">Representation learning</span>
           <span class="rv-desc">Embeddings that connect networks, species and omics layers</span>
         </button>
-        <button type="button" class="rv-step" style="--c:#fbbf24">
+        <button type="button" class="rv-step" style="--c:#d97706">
           <span class="rv-num">03</span>
           <span class="rv-title">Cells &amp; disease</span>
           <span class="rv-desc">AI agents and single-cell foundation models for obesity</span>
@@ -631,7 +631,7 @@
 
     const steps = [...fig.querySelectorAll('.rv-step')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const COLORS = ['#5eead4', '#60a5fa', '#c4b5fd', '#fbbf24'];
+    const COLORS = ['#14b8a6', '#3b82f6', '#8b5cf6', '#f59e0b'];
     const RGB = COLORS.map(h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)).join(','));
     const rgba = (g, a) => 'rgba(' + RGB[g] + ',' + a.toFixed(3) + ')';
     const G = 4, PER = 26, N = G * PER;      // 4 communities of 26 particles
@@ -654,10 +654,10 @@
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
     // Soft glow sprites, one per colour (+ a warm one for signals and the agent)
-    const sprites = COLORS.concat('#ffedd5').map(c => {
+    const sprites = COLORS.concat('#f97316').map(c => {
       const sp = document.createElement('canvas'); sp.width = sp.height = 64;
       const g = sp.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grd.addColorStop(0, c + 'cc'); grd.addColorStop(0.25, c + '55'); grd.addColorStop(1, c + '00');
+      grd.addColorStop(0, c + '59'); grd.addColorStop(0.3, c + '26'); grd.addColorStop(1, c + '00');
       g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
       return sp;
     });
@@ -778,7 +778,7 @@
       // Picture 2 extras: axes and soft cluster halos
       if (w[1] > 0.01) {
         const x0 = emb.x - 10, y0 = emb.y + emb.h + 8, x1 = emb.x + emb.w + 10, yt = emb.y - 8;
-        ctx.strokeStyle = 'rgba(190,210,240,' + (0.3 * w[1]).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(100,116,139,' + (0.5 * w[1]).toFixed(3) + ')'; ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x0, yt); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0);
         ctx.moveTo(x0 - 4, yt + 6); ctx.lineTo(x0, yt); ctx.lineTo(x0 + 4, yt + 6);
@@ -786,10 +786,10 @@
         for (let k = 1; k < 8; k++) { const x = x0 + (x1 - x0) * k / 8; ctx.moveTo(x, y0); ctx.lineTo(x, y0 + 4); }
         for (let k = 1; k < 4; k++) { const y = y0 - (y0 - yt) * k / 4; ctx.moveTo(x0, y); ctx.lineTo(x0 - 4, y); }
         ctx.stroke();
-        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.3 * w[1];
+        ctx.globalAlpha = 0.55 * w[1];
         const hr = Math.min(emb.w, emb.h) * 0.42;
         emb.c.forEach((c, g) => ctx.drawImage(sprites[g], c.x - hr, c.y - hr, hr * 2, hr * 2));
-        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+        ctx.globalAlpha = 1;
       }
 
       // Picture 3 extras: cell bodies, nuclei, and the agent's scan of one cell at a time
@@ -801,14 +801,14 @@
         cells.forEach((c, g) => {
           const on = g === cur && u < 0.5 ? 1 - u / 0.5 : 0;
           ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, TAU);
-          ctx.fillStyle = rgba(g, (0.07 + 0.1 * on) * w[2]); ctx.fill();
-          ctx.strokeStyle = rgba(g, (0.42 + 0.4 * on) * w[2]); ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = rgba(g, (0.08 + 0.1 * on) * w[2]); ctx.fill();
+          ctx.strokeStyle = rgba(g, (0.55 + 0.4 * on) * w[2]); ctx.lineWidth = 1.2; ctx.stroke();
           ctx.beginPath(); ctx.arc(c.x + R * 0.12, c.y - R * 0.06, R * 0.31, 0, TAU);
-          ctx.fillStyle = rgba(g, 0.17 * w[2]); ctx.fill();
+          ctx.fillStyle = rgba(g, 0.2 * w[2]); ctx.fill();
           if (g === cur && u < 0.5) {
             const v = u / 0.5;
             ctx.beginPath(); ctx.arc(c.x, c.y, R * (1.06 + 0.2 * v), 0, TAU);
-            ctx.strokeStyle = 'rgba(255,237,213,' + ((1 - v) * 0.7 * w[2]).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.strokeStyle = 'rgba(234,88,12,' + ((1 - v) * 0.7 * w[2]).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
           }
         });
         if (cur >= 0) {
@@ -823,15 +823,15 @@
         ctx.lineWidth = 1;
         for (const ed of edges) {
           const a = P[ed.i], b = P[ed.j];
-          ctx.strokeStyle = ed.inter ? 'rgba(226,236,250,' + (0.26 * w[0]).toFixed(3) + ')' : rgba(a.g, 0.36 * w[0]);
+          ctx.strokeStyle = ed.inter ? 'rgba(100,116,139,' + (0.38 * w[0]).toFixed(3) + ')' : rgba(a.g, 0.5 * w[0]);
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
 
       // The particles themselves: glow, then a solid core
-      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.9 * vis;
+      ctx.globalAlpha = 0.9 * vis;
       for (const p of P) { const s = p.r * 5.5; ctx.drawImage(sprites[p.g], p.x - s, p.y - s, s * 2, s * 2); }
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = vis;
+      ctx.globalAlpha = vis;
       for (const p of P) { ctx.fillStyle = COLORS[p.g]; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
       ctx.globalAlpha = 1;
 
@@ -842,10 +842,9 @@
           if (pu.t > 1) { pu.t = 0; pu.e = (pu.e * 7 + 13) % edges.length; }
           const ed = edges[pu.e], a = P[ed.i], b = P[ed.j];
           const x = a.x + (b.x - a.x) * pu.t, y = a.y + (b.y - a.y) * pu.t, al = w[0] * Math.sin(pu.t * Math.PI);
-          ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al;
+          ctx.globalAlpha = al;
           ctx.drawImage(sprites[4], x - 8, y - 8, 16, 16);
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 1.4, 0, TAU); ctx.fill();
+            ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, TAU); ctx.fill();
         }
         ctx.globalAlpha = 1;
       }
@@ -855,14 +854,14 @@
         trail.push({ x: agent.x, y: agent.y }); if (trail.length > 18) trail.shift();
         ctx.lineCap = 'round';
         for (let k = 1; k < trail.length; k++) {
-          ctx.strokeStyle = 'rgba(255,237,213,' + (agent.a * 0.5 * k / trail.length).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(234,88,12,' + (agent.a * 0.55 * k / trail.length).toFixed(3) + ')';
           ctx.lineWidth = 2.4 * k / trail.length;
           ctx.beginPath(); ctx.moveTo(trail[k - 1].x, trail[k - 1].y); ctx.lineTo(trail[k].x, trail[k].y); ctx.stroke();
         }
-        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = agent.a;
+        ctx.globalAlpha = agent.a;
         ctx.drawImage(sprites[4], agent.x - 20, agent.y - 20, 40, 40);
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = '#fff7ed'; ctx.beginPath(); ctx.arc(agent.x, agent.y, 3.4, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(agent.x, agent.y, 5.2, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(agent.x, agent.y, 3.6, 0, TAU); ctx.fill();
         ctx.globalAlpha = 1;
       }
     }
