@@ -4,519 +4,920 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dewei Hu</title>
+  <meta name="description" content="Dewei Hu — Postdoc in AI agents &amp; single-cell foundation models for obesity, University of Copenhagen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: #1a1a2e;
-      background: #f4f6fb;
-      line-height: 1.65;
-      font-size: 15px;
+    :root {
+      --ink: #10233f;
+      --text: #2b3445;
+      --muted: #5c687a;
+      --faint: #8a94a6;
+      --line: #e4e8ef;
+      --bg: #ffffff;
+      --bg-soft: #f5f7fa;
+      --accent: #1e6fb5;
+      --accent-soft: #eaf2fb;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      /* Text sizes shared across sections (match the publication list) */
+      --fs-main: 15px;
+      --fs-sub: 13.5px;
+      --fs-meta: 12.5px;
     }
-    a { color: #1e6fb5; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 2px; }
+    svg.icon { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
 
-    /* ── Sticky top nav ── */
+    /* ── Top nav ── */
     nav {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #e2e8f0;
+      z-index: 50;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       gap: 1rem;
-      padding: 0 2.5rem;
-      height: 54px;
     }
-    .nav-identity {
+    .nav-name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin-right: auto;
+      white-space: nowrap;
+    }
+    .nav-name:hover { text-decoration: none; }
+    .nav-sections { display: flex; gap: 0.15rem; }
+    .nav-sections a {
+      font-size: var(--fs-sub);
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-sections a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+    .nav-sections a.active { color: var(--accent); background: var(--accent-soft); }
+
+    /* ── Layout ── */
+    .page { max-width: 1040px; margin: 0 auto; padding: 0 24px 4rem; }
+    section { padding-top: 2.25rem; }
+    .page > section:first-child { padding-top: 1.75rem; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+    .section-note { font-size: 0.8rem; color: var(--faint); }
+
+    /* ── Name card ── */
+    .cover {
+      background:
+        radial-gradient(900px 260px at 50% -30%, rgba(30,111,181,0.16), transparent 70%),
+        linear-gradient(180deg, #e9f1fa 0%, #f5f8fc 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 32px 24px;
+    }
+    .namecard {
+      max-width: 700px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      margin-right: auto;
-      flex-shrink: 0;
+      gap: 28px;
+      padding: 24px 30px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(16,35,63,0.10);
     }
-    .nav-identity img {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+    .namecard-photo {
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      border-radius: 12px;
       object-fit: cover;
       object-position: center top;
-      border: 2px solid #e2e8f0;
     }
-    .nav-identity span {
-      font-size: 0.9rem;
+    .namecard h1 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      line-height: 1.2;
       font-weight: 700;
-      color: #0f2d56;
+      color: var(--ink);
+      letter-spacing: -0.01em;
     }
-    .nav-sections { display: flex; gap: 0.2rem; }
-    .nav-sections a {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: #4a5568;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      transition: background 0.12s, color 0.12s;
-    }
-    .nav-sections a:hover { background: #eef2ff; color: #1e6fb5; text-decoration: none; }
-    .nav-sections a.active { color: #1e6fb5; background: #eef2ff; }
-    .nav-socials { display: flex; gap: 0.3rem; margin-left: 0.8rem; }
-    .nav-socials a {
-      display: flex;
+    .namecard-titles { margin-top: 8px; font-size: var(--fs-main); line-height: 1.6; color: var(--text); }
+    .namecard-titles a { color: inherit; }
+    .namecard-titles a:hover { color: var(--accent); }
+    .namecard-links { display: flex; gap: 10px; margin-top: 14px; }
+    .namecard-links a {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      color: #718096;
-      transition: background 0.12s, color 0.12s;
-    }
-    .nav-socials a:hover { background: #eef2ff; color: #1e6fb5; text-decoration: none; }
-    .nav-socials svg { width: 16px; height: 16px; fill: currentColor; }
-
-    /* ── Page content ── */
-    .page {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 3rem 2.5rem 5rem;
-    }
-
-    /* ── Hero (profile block) ── */
-    .hero {
-      display: flex;
-      align-items: flex-start;
-      gap: 2rem;
-      margin-bottom: 3.5rem;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 2rem 2.2rem;
-    }
-    .hero img {
-      width: 110px;
-      height: 110px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 3px solid #e2e8f0;
-      flex-shrink: 0;
-    }
-    .hero-text h1 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: #0f2d56;
-      margin-bottom: 0.2rem;
-    }
-    .hero-text .role {
-      font-size: 0.88rem;
-      color: #718096;
-      margin-bottom: 0.9rem;
-    }
-    .hero-text p { font-size: 0.9rem; color: #2d3748; max-width: 640px; }
-    .hero-text p + p { margin-top: 0.5rem; }
-    .hero-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
-    .hero-socials a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: #f4f6fb;
-      border: 1px solid #d1d9e6;
-      color: #2d3748;
-      padding: 0.3rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      transition: border-color 0.12s, color 0.12s, background 0.12s;
-    }
-    .hero-socials a:hover { border-color: #1e6fb5; color: #1e6fb5; background: #eef2ff; text-decoration: none; }
-    .hero-socials svg { width: 13px; height: 13px; fill: currentColor; }
-
-    /* ── Sections ── */
-    section { margin-bottom: 2.8rem; }
-    h2 {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #0f2d56;
-      margin-bottom: 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 2px solid #1e6fb5;
-    }
-
-    /* ── Education & Experience: two-column grid ── */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
-    .entry-item {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.2rem;
-      padding: 0.75rem 1rem;
       background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border: 1px solid #d5dbe5;
+      color: var(--ink);
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
     }
-    .entry-item h3 { font-size: 0.88rem; font-weight: 700; color: #0f2d56; }
-    .entry-item .sub { font-size: 0.8rem; color: #4a5568; font-style: italic; }
-    .entry-item .meta { font-size: 0.73rem; color: #a0aec0; margin-top: 0.25rem; }
+    .namecard-links a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-1px); text-decoration: none; }
+    .namecard-links svg.icon { width: 20px; height: 20px; }
+
+    /* ── About ── */
+    .about-body p { font-size: var(--fs-main); line-height: 1.7; }
+    .about-body p + p { margin-top: 0.8rem; }
+
+    /* ── Research overview: animated canvas (network → embedding space → cells) ── */
+    .research-viz {
+      margin-top: 1.25rem;
+      border-radius: 16px;
+      overflow: hidden;
+      color: var(--text);
+      background: linear-gradient(180deg, #eaf1fa 0%, #f6f9fc 100%);
+      border: 1px solid var(--line);
+    }
+    .rv-stage { display: none; height: clamp(250px, 30vw, 320px); }
+    .rv-on .rv-stage { display: block; }
+    .rv-stage canvas { display: block; width: 100%; height: 100%; }
+    .rv-steps { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .rv-on .rv-steps { border-top: 1px solid var(--line); }
+    .rv-step {
+      position: relative;
+      display: block;
+      padding: 12px 18px 15px;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: opacity 0.35s ease, background 0.2s ease;
+    }
+    .rv-step + .rv-step { border-left: 1px solid var(--line); }
+    .rv-on .rv-step { opacity: 0.5; }
+    .rv-on .rv-step.active, .rv-on .rv-step:hover { opacity: 1; }
+    .rv-step:hover { background: rgba(255,255,255,0.55); }
+    .rv-step:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+    .rv-step::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      height: 2px;
+      width: calc(var(--p, 0) * 100%);
+      background: var(--c);
+    }
+    .rv-num { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--c); font-variant-numeric: tabular-nums; }
+    .rv-title { display: block; margin-top: 2px; font-size: var(--fs-main); font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .rv-desc { display: block; margin-top: 3px; font-size: var(--fs-meta); line-height: 1.45; color: var(--muted); }
 
     /* ── Publications ── */
-    .pub-list { display: flex; flex-direction: column; gap: 0.85rem; }
-    .pub-item {
-      background: #fff;
-      border: 1px solid #e2e8f0;
+    .pub-list { display: flex; flex-direction: column; }
+    .pub {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: start;
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--line);
       border-radius: 8px;
-      padding: 0.9rem 1.1rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
-    .pub-item .pub-title {
-      font-weight: 700;
-      color: #0f2d56;
-      font-size: 0.9rem;
-      margin-bottom: 0.2rem;
-      line-height: 1.4;
+    .pub:last-child { border-bottom: none; }
+    .pub:hover { background: #f5f8fc; box-shadow: 0 6px 20px rgba(30,111,181,0.08); transform: translateY(-2px); }
+    .pub-thumb {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+      font: inherit;
     }
-    .pub-item .pub-authors {
-      font-size: 0.8rem;
-      color: #4a5568;
-      margin-bottom: 0.12rem;
+    .pub-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .pub-item .pub-authors strong { color: #1a1a2e; }
-    .pub-item .pub-venue { font-size: 0.8rem; color: #718096; font-style: italic; }
-    .pub-item .pub-footer {
-      margin-top: 0.5rem;
+    .pub:hover .pub-thumb img { box-shadow: 0 6px 18px rgba(30,111,181,0.18); }
+    .pub-thumb:hover img { transform: scale(1.02); }
+    .pub-thumb::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(16,35,63,0.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2z'/%3E%3C/svg%3E") center / 15px no-repeat;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .pub-thumb:hover::after, .pub-thumb:focus-visible::after { opacity: 1; }
+    .pub-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+    .pub-body { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
+    .pub-title { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); margin-bottom: 8px; }
+    .pub-title a { color: inherit; }
+    .pub-title a:hover { color: var(--accent); }
+    .pub-authors { font-size: 13.5px; line-height: 1.45; color: var(--text); }
+    .pub-authors strong { font-weight: 700; color: #0b1626; }
+    .pub-footer {
+      margin-top: auto;
+      padding-top: 12px;
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      font-size: 13.5px;
     }
-    .badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 0.1rem 0.5rem;
-      border-radius: 999px;
+    .pub-links { color: var(--muted); }
+    .pub-links a { color: var(--accent); font-weight: 600; }
+    .pub-venue { margin-left: auto; text-align: right; font-style: italic; font-weight: 600; color: #0b2340; }
+
+    /* ── Education & Experience ── */
+    .cv-list { list-style: none; }
+    .cv-list li {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      grid-template-areas: "date text loc";
+      gap: 0 16px;
+      align-items: baseline;
+      padding: 5px 0;
+      font-size: var(--fs-main);
+      line-height: 1.5;
     }
-    .badge.prep     { background: #fff3cd; color: #856404; }
-    .badge.revision { background: #cce5ff; color: #004085; }
-    .badge.published{ background: #d4edda; color: #155724; }
-    .pub-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.22rem;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #4a5568;
-      background: #f4f6fb;
-      padding: 0.1rem 0.5rem;
-      border-radius: 4px;
-      border: 1px solid #e2e8f0;
-    }
-    .pub-link:hover { color: #1e6fb5; border-color: #1e6fb5; text-decoration: none; }
-    .pub-link svg { width: 11px; height: 11px; fill: currentColor; }
+    .cv-date { grid-area: date; font-size: var(--fs-sub); color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .cv-text { grid-area: text; text-wrap: balance; }
+    .cv-text strong { font-weight: 600; color: var(--ink); }
+    .cv-loc { grid-area: loc; font-size: var(--fs-sub); color: var(--faint); white-space: nowrap; text-align: right; }
 
     /* ── Footer ── */
     footer {
-      margin-top: 2rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.75rem;
-      color: #a0aec0;
-      text-align: center;
+      margin-top: 3rem;
+      padding: 1.5rem 0 0;
+      border-top: 1px solid var(--line);
+      font-size: var(--fs-meta);
+      color: var(--faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
+    /* ── Figure viewer ── */
+    dialog.viewer {
+      margin: auto;
+      border: 0;
+      padding: 0;
+      border-radius: 14px;
+      max-width: min(1100px, 94vw);
+      max-height: 92vh;
+      background: #fff;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+    dialog.viewer::backdrop { background: rgba(10,20,36,0.72); backdrop-filter: blur(3px); }
+    dialog.viewer figure { display: flex; flex-direction: column; max-height: 92vh; }
+    dialog.viewer img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92vh - 64px);
+      object-fit: contain;
+      padding: 20px 20px 0;
+      margin: 0 auto;
+    }
+    dialog.viewer figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+    }
+    dialog.viewer figcaption a { font-weight: 500; white-space: nowrap; }
+    .viewer-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(16,35,63,0.08);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .viewer-close:hover { background: rgba(16,35,63,0.16); }
+
     /* ── Responsive ── */
-    @media (max-width: 700px) {
-      nav { padding: 0 1rem; }
-      .nav-identity span { display: none; }
-      .page { padding: 1.5rem 1rem 3rem; }
-      .hero { flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.2rem; }
-      .hero-socials { justify-content: center; }
-      .two-col { grid-template-columns: 1fr; }
-      .nav-sections a { padding: 0.3rem 0.4rem; font-size: 0.76rem; }
+    @media (max-width: 860px) {
+      .pub { grid-template-columns: 220px 1fr; gap: 20px; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner { padding: 0 16px; }
+      .nav-name { font-size: 1rem; }
+      .nav-sections a { padding: 0.3rem 0.45rem; font-size: 0.8rem; }
+      .page { padding: 0 16px 3rem; }
+      section { padding-top: 1.75rem; }
+      .page > section:first-child { padding-top: 1.5rem; }
+      .cover { padding: 24px 16px; }
+      .namecard { flex-direction: column; text-align: center; gap: 14px; padding: 22px 18px; }
+      .namecard-photo { width: 112px; height: 112px; }
+      .namecard h1 { font-size: 1.45rem; }
+      .namecard-links { justify-content: center; }
+      .pub { grid-template-columns: 1fr; gap: 12px; padding: 16px 4px; }
+      .pub:hover { transform: none; }
+      .pub-venue { margin-left: 0; text-align: left; }
+      .section-head { flex-direction: column; gap: 0.2rem; }
+      .rv-stage { height: 270px; }
+      .rv-steps { grid-template-columns: 1fr; }
+      .rv-step { padding: 10px 16px 12px; }
+      .rv-step + .rv-step { border-left: 0; border-top: 1px solid var(--line); }
+      .cv-list li { grid-template-columns: 1fr auto; grid-template-areas: "date loc" "text text"; padding: 6px 0; }
+    }
+    @media (max-width: 400px) {
+      .nav-name { display: none; }
+      .nav-sections { margin-left: auto; }
     }
   </style>
 </head>
 <body>
 
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 5-8-5h16zm0 12H4V9l8 5 8-5v9z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5 12 0z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.24 2.36 4.24 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.55V9H3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+</svg>
+
 <!-- ── Top nav ── -->
 <nav>
-  <div class="nav-identity">
-    <img src="dewei-photo.png" alt="Dewei Hu" />
-    <span>Dewei Hu</span>
-  </div>
-  <div class="nav-sections">
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#work">Experience</a>
-    <a href="#publications">Publications</a>
-  </div>
-  <div class="nav-socials">
-    <!-- Email -->
-    <a href="mailto:dewei.hu@sund.ku.dk" title="Email">
-      <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 5-8-5h16zm0 12H4V9l8 5 8-5v9z"/></svg>
-    </a>
-    <!-- GitHub -->
-    <a href="https://github.com/deweihu96" target="_blank" title="GitHub">
-      <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-    </a>
-    <!-- Google Scholar -->
-    <a href="https://scholar.google.com/citations?user=deweihu96" target="_blank" title="Google Scholar">
-      <svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5 12 0z"/></svg>
-    </a>
-    <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/dewei-hu-65a717197/" target="_blank" title="LinkedIn">
-      <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.24 2.36 4.24 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.55V9H3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-    </a>
+  <div class="nav-inner">
+    <a class="nav-name" href="#about">Dewei Hu</a>
+    <div class="nav-sections">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#work">Experience</a>
+    </div>
   </div>
 </nav>
 
-<!-- ── Content ── -->
-<div class="page">
-
-  <!-- About / Hero -->
-  <section id="about">
-    <div class="hero">
-      <img src="dewei-photo.png" alt="Dewei Hu" />
-      <div class="hero-text">
-        <h1>Dewei Hu</h1>
-        <p class="role">Postdoc · NNF Center for Basic Metabolic Research, University of Copenhagen</p>
-        <p>
-          I am a postdoc working with
-          <a href="https://scholar.google.com/citations?user=fh52UsQAAAAJ&hl=da" target="_blank">Simon Rasmussen</a> and
-          <a href="https://scholar.google.com/citations?user=S-ZRIq4AAAAJ&hl=en" target="_blank">Tune Pers</a>,
-          where we work on <strong>AI agents and single-cell foundation models for obesity</strong>.
-        </p>
-        <p>
-          Before that, I did my PhD in Bioinformatics &amp; Network Biology with Simon Rasmussen and
-          <a href="https://scholar.google.com/citations?user=zXAyIo0AAAAJ&hl=en" target="_blank">Lars Juhl Jensen</a>,
-          on representation learning for biological networks and multi-omics integration.
-          This included integrating metabolomics, proteomics, and protein interaction networks at a population scale,
-          and building cross-species protein embeddings on the <a href="https://string-db.org" target="_blank">STRING</a> database.
-        </p>
-        <div class="hero-socials">
-          <a href="mailto:dewei.hu@sund.ku.dk">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 5-8-5h16zm0 12H4V9l8 5 8-5v9z"/></svg>
-            dewei.hu@sund.ku.dk
-          </a>
-          <a href="https://github.com/deweihu96" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            GitHub
-          </a>
-          <a href="https://scholar.google.com/citations?user=deweihu96" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5 12 0z"/></svg>
-            Google Scholar
-          </a>
-          <a href="https://www.linkedin.com/in/dewei-hu-65a717197/" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.24 2.36 4.24 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.55V9H3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-        </div>
+<header class="cover">
+  <div class="namecard">
+    <img class="namecard-photo" src="dewei-photo.png" alt="Portrait of Dewei Hu" />
+    <div>
+      <h1>Dewei Hu, PhD</h1>
+      <p class="namecard-titles">
+        Postdoctoral Researcher @ University of Copenhagen<br />
+        <a href="https://cbmr.ku.dk/" target="_blank" rel="noopener">Novo Nordisk Foundation Center for Basic Metabolic Research</a>
+      </p>
+      <div class="namecard-links">
+        <a href="mailto:dewei.hu@sund.ku.dk" title="dewei.hu@sund.ku.dk" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+        <a href="https://github.com/deweihu96" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=wyjisngAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg class="icon"><use href="#i-scholar"/></svg></a>
+        <a href="https://www.linkedin.com/in/dewei-hu-65a717197/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
       </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-head"><h2>About</h2></div>
+    <div class="about-body">
+      <p>
+        I am a postdoc at the <a href="https://cbmr.ku.dk/" target="_blank" rel="noopener">Novo Nordisk Foundation Center for Basic Metabolic Research</a>,
+        University of Copenhagen, working with
+        <a href="https://scholar.google.com/citations?user=fh52UsQAAAAJ&hl=da" target="_blank" rel="noopener">Simon Rasmussen</a> and
+        <a href="https://scholar.google.com/citations?user=S-ZRIq4AAAAJ&hl=en" target="_blank" rel="noopener">Tune Pers</a>
+        on <strong>AI agents and single-cell foundation models for obesity</strong>.
+      </p>
+      <p>
+        Before that, I did my PhD in Bioinformatics &amp; Network Biology with Simon Rasmussen and
+        <a href="https://scholar.google.com/citations?user=zXAyIo0AAAAJ&hl=en" target="_blank" rel="noopener">Lars Juhl Jensen</a>,
+        on representation learning for biological networks and multi-omics integration.
+        This included integrating metabolomics, proteomics, and protein interaction networks at a population scale,
+        and building cross-species protein embeddings on the <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> database.
+      </p>
+    </div>
+    <figure class="research-viz" aria-label="Animated overview of my research: biological networks and multi-omics data are turned into learned representations, which are used to model cells and disease.">
+      <div class="rv-stage"><canvas aria-hidden="true"></canvas></div>
+      <figcaption class="rv-steps">
+        <button type="button" class="rv-step" style="--c:#0d9488">
+          <span class="rv-num">01</span>
+          <span class="rv-title">Biological networks &amp; multi-omics</span>
+          <span class="rv-desc">Protein interaction networks, proteomics and metabolomics at population scale</span>
+        </button>
+        <button type="button" class="rv-step" style="--c:#2563eb">
+          <span class="rv-num">02</span>
+          <span class="rv-title">Representation learning</span>
+          <span class="rv-desc">Embeddings that connect networks, species and omics layers</span>
+        </button>
+        <button type="button" class="rv-step" style="--c:#d97706">
+          <span class="rv-num">03</span>
+          <span class="rv-title">Cells &amp; disease</span>
+          <span class="rv-desc">AI agents and single-cell foundation models for obesity</span>
+        </button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Publications -->
+  <section id="publications">
+    <div class="section-head">
+      <h2>Publications</h2>
+      <span class="section-note">* equal contribution · click a figure to enlarge</span>
+    </div>
+    <div class="pub-list">
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/papers/slim.webp" data-caption="Method overview — SLIM" data-link="https://www.biorxiv.org/content/10.64898/2026.08.07.743481v1" aria-label="Enlarge figure: SLIM method overview">
+          <img src="images/papers/slim-thumb.webp" alt="SLIM method overview" width="640" height="310" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://www.biorxiv.org/content/10.64898/2026.08.07.743481v1" target="_blank" rel="noopener">SLIM: A small linear model with STRING embeddings for single-cell genetic perturbation prediction</a></h3>
+          <p class="pub-authors"><strong>Hu D</strong>*, Pielies Avellí M*, Jensen LJ, Rasmussen S.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://www.biorxiv.org/content/10.64898/2026.08.07.743481v1" target="_blank" rel="noopener">Preprint</a>] [<a href="https://github.com/RasmussenLab/SLIM" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">bioRxiv 2026.08.07.743481 (2026)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/papers/augment.webp" data-caption="Figure 1 — Contrastive alignment transfers proteomic predictive signals to metabolomics data" data-link="https://www.medrxiv.org/content/10.64898/2026.08.14.26360447v1" aria-label="Enlarge figure: AugMent Figure 1">
+          <img src="images/papers/augment-thumb.webp" alt="Overview of metabolome-to-proteome alignment for disease risk prediction (Figure 1a)" width="640" height="313" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://www.medrxiv.org/content/10.64898/2026.08.14.26360447v1" target="_blank" rel="noopener">Contrastive alignment transfers proteomic predictive signals to metabolomics data</a></h3>
+          <p class="pub-authors"><strong>Hu D</strong>, Rohrer C, Pielies Avellí M, Merino J, Jensen LJ, Rasmussen S.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://www.medrxiv.org/content/10.64898/2026.08.14.26360447v1" target="_blank" rel="noopener">Preprint</a>] [<a href="https://github.com/RasmussenLab/AugMent" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">medRxiv 2026.08.14.26360447 (2026)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/papers/net2rank.webp" data-caption="Method overview — Molecular maps of diseases from omics data and network embeddings" data-link="https://www.nature.com/articles/s41540-026-00746-8" aria-label="Enlarge figure: molecular maps method overview">
+          <img src="images/papers/net2rank-thumb.webp" alt="Method overview: STRING network embeddings and omics labels for disease gene ranking" width="640" height="356" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://www.nature.com/articles/s41540-026-00746-8" target="_blank" rel="noopener">Molecular maps of diseases from omics data and network embeddings</a></h3>
+          <p class="pub-authors"><strong>Hu D</strong>*, Schaap-Johansen A-L*, Villarroel J, Ekebjærg C, Rasmussen S, Hansen DH, Wernersson R, Jensen LJ.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://www.nature.com/articles/s41540-026-00746-8" target="_blank" rel="noopener">Paper</a>] [<a href="https://github.com/larsjuhljensen/net2rank" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">npj Systems Biology and Applications 12, 746 (2026)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/papers/space.webp" data-caption="Method overview — SPACE: STRING proteins as complementary embeddings" data-link="https://doi.org/10.1093/bioinformatics/btaf496" aria-label="Enlarge figure: SPACE method overview">
+          <img src="images/papers/space-thumb.webp" alt="SPACE overview: aligned cross-species network embeddings and ProtT5 sequence embeddings" width="640" height="307" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://doi.org/10.1093/bioinformatics/btaf496" target="_blank" rel="noopener">SPACE: STRING proteins as complementary embeddings</a></h3>
+          <p class="pub-authors"><strong>Hu D</strong>, Szklarczyk D, von Mering C, Jensen LJ.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://doi.org/10.1093/bioinformatics/btaf496" target="_blank" rel="noopener">Paper</a>] [<a href="https://github.com/deweihu96/SPACE" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">Bioinformatics 41(9):btaf496 (2025)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/papers/tf-cooperativity.webp" data-caption="Figure 1 — Genome-wide rules of transcription factor cooperativity revealed through in silico binding site ablation" data-link="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" aria-label="Enlarge figure: TF cooperativity Figure 1">
+          <img src="images/papers/tf-cooperativity-thumb.webp" alt="Figure 1a: Deep-CompARE modeling of regulatory activity, in silico ablation, regulatory syntax and TF cooperativity" width="640" height="214" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" target="_blank" rel="noopener">Genome-wide rules of transcription factor cooperativity revealed through in silico binding site ablation</a></h3>
+          <p class="pub-authors">He X, Einarsson H, Páleníková P, Rennie S, <strong>Hu D</strong>, Cui R, Vaagensø C, Lage K, Krautz R, Andersson R.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" target="_blank" rel="noopener">Preprint</a>]</span>
+            <span class="pub-venue">bioRxiv 2025.06.19.660093 — Under revision at Nature Communications</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/papers/string2025.webp" data-caption="Graphical abstract — The STRING database in 2025" data-link="https://academic.oup.com/nar/article/53/D1/D730/7900038" aria-label="Enlarge figure: STRING 2025 graphical abstract">
+          <img src="images/papers/string2025-thumb.webp" alt="STRING 2025 graphical abstract: directional regulatory networks, enrichment visualization, gene set annotation and network embeddings" width="640" height="217" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://academic.oup.com/nar/article/53/D1/D730/7900038" target="_blank" rel="noopener">The STRING database in 2025: protein networks with directionality of regulation</a></h3>
+          <p class="pub-authors">Szklarczyk D, Nastou K, Koutrouli M, Kirsch R, Mehryary F, Hachilif R, …, <strong>Hu D</strong>, …, von Mering C.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://academic.oup.com/nar/article/53/D1/D730/7900038" target="_blank" rel="noopener">Paper</a>]</span>
+            <span class="pub-venue">Nucleic Acids Research 53(D1):D730–D737 (2025)</span>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
   <!-- Education -->
   <section id="education">
-    <h2>Education</h2>
-    <div class="two-col">
-
-      <div class="entry-item">
-        <div>
-          <h3>University of Copenhagen</h3>
-          <div class="sub">PhD in Bioinformatics &amp; Network Biology</div>
-          <div class="sub" style="font-style:normal;color:#718096;font-size:0.76rem;">NNF Center for Protein Research / CBMR</div>
-        </div>
-        <div class="meta">2022 – 2026 · Copenhagen, Denmark</div>
-      </div>
-
-      <div class="entry-item">
-        <div>
-          <h3>University of Copenhagen</h3>
-          <div class="sub">MSc in Bioinformatics</div>
-        </div>
-        <div class="meta">2019 – 2021 · Copenhagen, Denmark</div>
-      </div>
-
-      <div class="entry-item">
-        <div>
-          <h3>Southwest University of Science and Technology</h3>
-          <div class="sub">BSc in Biotechnology</div>
-        </div>
-        <div class="meta">2015 – 2019 · Mianyang, China</div>
-      </div>
-
-    </div>
+    <div class="section-head"><h2>Education</h2></div>
+    <ul class="cv-list">
+      <li><span class="cv-date">2022 – 2026</span><span class="cv-text"><strong>PhD in Bioinformatics &amp; Network Biology</strong>, University of Copenhagen (Novo Nordisk Foundation Center for Protein Research / CBMR)</span><span class="cv-loc">Copenhagen, Denmark</span></li>
+      <li><span class="cv-date">2019 – 2021</span><span class="cv-text"><strong>MSc in Bioinformatics</strong>, University of Copenhagen</span><span class="cv-loc">Copenhagen, Denmark</span></li>
+      <li><span class="cv-date">2015 – 2019</span><span class="cv-text"><strong>BSc in Biotechnology</strong>, Southwest University of Science and Technology</span><span class="cv-loc">Mianyang, China</span></li>
+    </ul>
   </section>
 
   <!-- Work Experience -->
   <section id="work">
-    <h2>Experience</h2>
-    <div class="two-col">
-
-      <div class="entry-item">
-        <div>
-          <h3>Postdoc</h3>
-          <div class="sub">NNF Center for Basic Metabolic Research, University of Copenhagen</div>
-        </div>
-        <div class="meta">Nov 2026 – Present · Copenhagen, Denmark</div>
-      </div>
-
-      <div class="entry-item">
-        <div>
-          <h3>PhD Fellow</h3>
-          <div class="sub">NNF Center for Basic Metabolic Research, University of Copenhagen</div>
-        </div>
-        <div class="meta">Sep 2024 – Aug 2026 · Copenhagen, Denmark</div>
-      </div>
-
-      <div class="entry-item">
-        <div>
-          <h3>Visiting PhD Student</h3>
-          <div class="sub">ZS Discovery (ZS Associates)</div>
-        </div>
-        <div class="meta">May – Aug 2025 · Kongens Lyngby, Denmark</div>
-      </div>
-
-      <div class="entry-item">
-        <div>
-          <h3>PhD Fellow</h3>
-          <div class="sub">NNF Center for Protein Research, University of Copenhagen</div>
-        </div>
-        <div class="meta">Aug 2022 – Dec 2024 · Copenhagen, Denmark</div>
-      </div>
-
-      <div class="entry-item">
-        <div>
-          <h3>Bioinformatics Engineer</h3>
-          <div class="sub">BioMap (BioMap Intelligent Technology Co., Ltd.)</div>
-        </div>
-        <div class="meta">Aug 2021 – Jun 2022 · Beijing, China</div>
-      </div>
-
-    </div>
+    <div class="section-head"><h2>Experience</h2></div>
+    <ul class="cv-list">
+      <li><span class="cv-date">Nov 2026 – Present</span><span class="cv-text"><strong>Postdoc</strong>, Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen</span><span class="cv-loc">Copenhagen, Denmark</span></li>
+      <li><span class="cv-date">Sep 2024 – Aug 2026</span><span class="cv-text"><strong>PhD Fellow</strong>, Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen</span><span class="cv-loc">Copenhagen, Denmark</span></li>
+      <li><span class="cv-date">May – Aug 2025</span><span class="cv-text"><strong>Visiting PhD Student</strong>, ZS Discovery (ZS Associates)</span><span class="cv-loc">Kongens Lyngby, Denmark</span></li>
+      <li><span class="cv-date">Aug 2022 – Dec 2024</span><span class="cv-text"><strong>PhD Fellow</strong>, Novo Nordisk Foundation Center for Protein Research, University of Copenhagen</span><span class="cv-loc">Copenhagen, Denmark</span></li>
+      <li><span class="cv-date">Aug 2021 – Jun 2022</span><span class="cv-text"><strong>Bioinformatics Engineer</strong>, BioMap (BioMap Intelligent Technology Co., Ltd.)</span><span class="cv-loc">Beijing, China</span></li>
+    </ul>
   </section>
 
-  <!-- Publications -->
-  <section id="publications">
-    <h2>Publications</h2>
-    <div class="pub-list">
+  <footer>
+    <span>Dewei Hu · Copenhagen, Denmark · 2026</span>
+    <span>Figures © their respective publications</span>
+  </footer>
 
-      <div class="pub-item">
-        <div class="pub-title">SLIM: A small linear model with STRING embeddings for single-cell genetic perturbation prediction</div>
-        <div class="pub-authors"><strong>Hu D</strong>*, Pielies Avellí M*, Jensen LJ, Rasmussen S.</div>
-        <div class="pub-venue">bioRxiv 2026.08.07.743481 (2026)</div>
-        <div class="pub-footer">
-          <span class="badge revision">Preprint</span>
-          <a class="pub-link" href="https://www.biorxiv.org/content/10.64898/2026.08.07.743481v1" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
-            Preprint
-          </a>
-          <a class="pub-link" href="https://github.com/RasmussenLab/SLIM" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Code
-          </a>
-        </div>
-      </div>
+</main>
 
-      <div class="pub-item">
-        <div class="pub-title">Contrastive alignment transfers proteomic predictive signals to metabolomics data</div>
-        <div class="pub-authors"><strong>Hu D</strong>, Rohrer C, Pielies Avellí M, Merino J, Jensen LJ, Rasmussen S.</div>
-        <div class="pub-venue">medRxiv 2026.08.14.26360447 (2026)</div>
-        <div class="pub-footer">
-          <span class="badge revision">Preprint</span>
-          <a class="pub-link" href="https://www.medrxiv.org/content/10.64898/2026.08.14.26360447v1" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
-            Preprint
-          </a>
-          <a class="pub-link" href="https://github.com/RasmussenLab/AugMent" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Code
-          </a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">Molecular maps of diseases from omics data and network embeddings</div>
-        <div class="pub-authors"><strong>Hu D*</strong>, Schaap-Johansen A-L*, Villarroel J, Ekebjærg C, Rasmussen S, Hansen DH, Wernersson R, Jensen LJ.</div>
-        <div class="pub-venue">npj Systems Biology and Applications 12, 746 (2026)</div>
-        <div class="pub-footer">
-          <span class="badge published">Published</span>
-          <a class="pub-link" href="https://www.nature.com/articles/s41540-026-00746-8" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
-            Paper
-          </a>
-          <a class="pub-link" href="https://github.com/larsjuhljensen/net2rank" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Code
-          </a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">SPACE: STRING proteins as complementary embeddings</div>
-        <div class="pub-authors"><strong>Hu D</strong>, Szklarczyk D, von Mering C, Jensen LJ.</div>
-        <div class="pub-venue">Bioinformatics 41(9):btaf496 (2025)</div>
-        <div class="pub-footer">
-          <span class="badge published">Published</span>
-          <a class="pub-link" href="https://doi.org/10.1093/bioinformatics/btaf496" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
-            Paper
-          </a>
-          <a class="pub-link" href="https://github.com/deweihu96/SPACE" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Code
-          </a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">Genome-wide rules of transcription factor cooperativity revealed through in silico binding site ablation</div>
-        <div class="pub-authors">He X, Einarsson H, Páleníková P, Rennie S, <strong>Hu D</strong>, Cui R, Vaagensø C, Lage K, Krautz R, Andersson R.</div>
-        <div class="pub-venue">bioRxiv 2025.06.19.660093 — Under revision at Nature Communications</div>
-        <div class="pub-footer">
-          <span class="badge revision">Under Revision</span>
-          <a class="pub-link" href="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
-            Preprint
-          </a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">The STRING database in 2025: protein networks with directionality of regulation</div>
-        <div class="pub-authors">Szklarczyk D, Nastou K, Koutrouli M, Kirsch R, Mehryary F, Hachilif R, …, <strong>Hu D</strong>, …, von Mering C.</div>
-        <div class="pub-venue">Nucleic Acids Research 53(D1):D730–D737 (2025)</div>
-        <div class="pub-footer">
-          <span class="badge published">Published</span>
-          <a class="pub-link" href="https://academic.oup.com/nar/article/53/D1/D730/7900038" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
-            Paper
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer>Dewei Hu · Copenhagen, Denmark · 2026</footer>
-
-</div>
+<!-- Figure viewer -->
+<dialog class="viewer" id="viewer" aria-label="Figure viewer">
+  <button class="viewer-close" type="button" aria-label="Close">&times;</button>
+  <figure>
+    <img id="viewer-img" alt="" />
+    <figcaption><span id="viewer-caption"></span><a id="viewer-link" href="#" target="_blank" rel="noopener">Open paper →</a></figcaption>
+  </figure>
+</dialog>
 
 <script>
-  const sections = document.querySelectorAll('section[id]');
+  // Highlight the nav link for the section in view
   const navLinks = document.querySelectorAll('.nav-sections a');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        navLinks.forEach(l => l.classList.remove('active'));
-        const a = document.querySelector(`.nav-sections a[href="#${e.target.id}"]`);
-        if (a) a.classList.add('active');
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
       }
     });
   }, { rootMargin: '-20% 0px -70% 0px' });
-  sections.forEach(s => observer.observe(s));
+  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+
+  // ── Research overview ──
+  // One set of particles morphs between three pictures: a protein network,
+  // an embedding space with clusters, and cells inspected by an AI agent.
+  (function () {
+    const fig = document.querySelector('.research-viz');
+    if (!fig) return;
+    const canvas = fig.querySelector('canvas');
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    fig.classList.add('rv-on');
+
+    const steps = [...fig.querySelectorAll('.rv-step')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const COLORS = ['#14b8a6', '#3b82f6', '#8b5cf6', '#f59e0b'];
+    const RGB = COLORS.map(h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)).join(','));
+    const rgba = (g, a) => 'rgba(' + RGB[g] + ',' + a.toFixed(3) + ')';
+    const G = 4, PER = 26, N = G * PER;      // 4 communities of 26 particles
+    const ACT = 5200, MORPH = 1500;          // ms per picture / per transition
+    const TAU = Math.PI * 2;
+
+    let W = 0, H = 0, dpr = 1, R = 60;
+    let P = [], edges = [], pulses = [], emb = null, cells = [];
+    let act = 0, actStart = 0, started = false, running = false, pausedAt = 0, lastT = 0;
+    let w = [0, 0, 0], wFrom = [0, 0, 0];
+    const trail = [];
+
+    const rng = seed => () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    // Soft glow sprites, one per colour (+ a warm one for signals and the agent)
+    const sprites = COLORS.concat('#f97316').map(c => {
+      const sp = document.createElement('canvas'); sp.width = sp.height = 64;
+      const g = sp.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grd.addColorStop(0, c + '59'); grd.addColorStop(0.3, c + '26'); grd.addColorStop(1, c + '00');
+      g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+      return sp;
+    });
+
+    // Work out where every particle sits in each of the three pictures
+    function build() {
+      const rand = rng(11), scatter = rng(5);
+      const gauss = () => rand() + rand() + rand() + rand() - 2;
+      const wide = W / H > 1.7;
+      const netC = wide ? [[.14, .46], [.38, .6], [.62, .4], [.86, .56]] : [[.27, .27], [.73, .3], [.28, .72], [.72, .7]];
+      const ew = Math.min(W - 64, H * 2.3), ex = (W - ew) / 2, ey = 30, eh = H - 62;
+      const embC = [[.17, .32], [.41, .72], [.62, .27], [.84, .65]], embA = [0.5, -0.45, 0.9, -0.7];
+      emb = { x: ex, y: ey, w: ew, h: eh, c: embC.map(c => ({ x: ex + c[0] * ew, y: ey + c[1] * eh })) };
+      const cellC = wide ? [[.15, .53], [.385, .46], [.615, .55], [.85, .47]] : [[.27, .27], [.73, .27], [.27, .73], [.73, .73]];
+      R = wide ? Math.min(H * 0.29, W * 0.088) : Math.min(W, H) * 0.19;
+      cells = cellC.map(c => ({ x: c[0] * W, y: c[1] * H }));
+
+      const old = P; P = [];
+      for (let g = 0; g < G; g++) for (let k = 0; k < PER; k++) {
+        const i = g * PER + k;
+        const net = {
+          x: clamp(netC[g][0] * W + gauss() * (wide ? W * 0.075 : W * 0.15), 14, W - 14),
+          y: clamp(netC[g][1] * H + gauss() * (wide ? H * 0.22 : H * 0.14), 14, H - 14)
+        };
+        const sd = Math.min(ew, eh) * 0.125, a = embA[g], gx = gauss() * sd * 1.6, gy = gauss() * sd * 0.9;
+        const em = { x: emb.c[g].x + gx * Math.cos(a) - gy * Math.sin(a), y: emb.c[g].y + gx * Math.sin(a) + gy * Math.cos(a) };
+        let cell, role;
+        if (k < 16) {            // membrane
+          const th = (k / 16) * TAU + rand() * 0.12; role = 0;
+          cell = { x: cells[g].x + Math.cos(th) * R, y: cells[g].y + Math.sin(th) * R };
+        } else if (k < 22) {     // nucleus
+          role = 1;
+          cell = { x: cells[g].x + R * 0.12 + gauss() * R * 0.14, y: cells[g].y - R * 0.06 + gauss() * R * 0.14 };
+        } else {                 // organelles
+          const th = rand() * TAU, rr = R * (0.52 + rand() * 0.24); role = 2;
+          cell = { x: cells[g].x + Math.cos(th) * rr, y: cells[g].y + Math.sin(th) * rr };
+        }
+        const o = old[i], sx = scatter() * W, sy = scatter() * H;
+        P.push({
+          g, f: [net, em, cell], rad: [3, 2.4, role === 1 ? 2.7 : 2.1],
+          phase: rand() * TAU, sp: 0.6 + rand() * 0.8, delay: rand() * 0.3,
+          x: o ? o.x : sx, y: o ? o.y : sy, r: o ? o.r : 2.2, fx: 0, fy: 0, fr: 2.2
+        });
+      }
+
+      // Spread network nodes so they do not overlap
+      const minD = wide ? 22 : 14;
+      for (let it = 0; it < 40; it++) for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+        const a = P[i].f[0], b = P[j].f[0];
+        let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy) || 0.01;
+        if (d < minD) { const m = (minD - d) / 2 / d; dx *= m; dy *= m; a.x -= dx; a.y -= dy; b.x += dx; b.y += dy; }
+      }
+      P.forEach(p => { p.f[0].x = clamp(p.f[0].x, 12, W - 12); p.f[0].y = clamp(p.f[0].y, 12, H - 12); });
+
+      // Edges: each node to its 2 nearest neighbours in the same community, plus a few bridges
+      edges = [];
+      const deg = new Array(N).fill(0), seen = new Set();
+      const dist = (i, j) => Math.hypot(P[i].f[0].x - P[j].f[0].x, P[i].f[0].y - P[j].f[0].y);
+      const add = (i, j, inter) => {
+        const key = i < j ? i + '-' + j : j + '-' + i;
+        if (i === j || seen.has(key)) return;
+        seen.add(key); edges.push({ i, j, inter }); deg[i]++; deg[j]++;
+      };
+      for (let i = 0; i < N; i++) {
+        const same = [];
+        for (let j = 0; j < N; j++) if (j !== i && P[j].g === P[i].g) same.push(j);
+        same.sort((a, b) => dist(i, a) - dist(i, b));
+        add(i, same[0], false); add(i, same[1], false);
+      }
+      (wide ? [[0, 1], [1, 2], [2, 3]] : [[0, 1], [2, 3], [0, 2], [1, 3]]).forEach(([a, b]) => {
+        const cand = [];
+        for (let i = a * PER; i < (a + 1) * PER; i++) for (let j = b * PER; j < (b + 1) * PER; j++) cand.push([dist(i, j), i, j]);
+        cand.sort((x, y) => x[0] - y[0]);
+        const used = new Set(); let n = 0;
+        for (const [, i, j] of cand) {
+          if (used.has(i) || used.has(j)) continue;
+          used.add(i); used.add(j); add(i, j, true);
+          if (++n >= 3) break;
+        }
+      });
+      P.forEach((p, i) => { p.rad[0] = Math.min(1.9 + deg[i] * 0.55, 5.5); });
+      pulses = Array.from({ length: 14 }, () => ({ e: Math.floor(rand() * edges.length), t: rand(), v: 0.35 + rand() * 0.5 }));
+    }
+
+    // Start morphing towards picture `a` from wherever the particles are now
+    function goto(a, now) {
+      P.forEach(p => { p.fx = p.x; p.fy = p.y; p.fr = p.r; });
+      wFrom = w.slice(); act = a; actStart = now; trail.length = 0;
+      steps.forEach((st, k) => {
+        st.classList.toggle('active', k === a);
+        st.setAttribute('aria-pressed', k === a ? 'true' : 'false');
+        st.style.setProperty('--p', 0);
+      });
+    }
+
+    function frame(now) {
+      let local = now - actStart;
+      if (!reduce && local > ACT) { goto((act + 1) % 3, now); local = 0; }
+      const m = reduce ? 1 : clamp(local / MORPH, 0, 1), e = ease(m);
+      for (let k = 0; k < 3; k++) w[k] = wFrom[k] + ((k === act ? 1 : 0) - wFrom[k]) * e;
+      steps[act].style.setProperty('--p', reduce ? 1 : clamp(local / ACT, 0, 1));
+      const t = now * 0.001, amp = reduce ? 0 : 1.2 + w[0] * 1.3;
+      for (const p of P) {
+        const pe = reduce ? 1 : ease(clamp(m * 1.3 - p.delay, 0, 1)), tg = p.f[act];
+        p.x = p.fx + (tg.x - p.fx) * pe + Math.sin(t * p.sp + p.phase) * amp * pe;
+        p.y = p.fy + (tg.y - p.fy) * pe + Math.cos(t * p.sp * 0.9 + p.phase) * amp * pe;
+        p.r = p.fr + (p.rad[act] - p.fr) * pe;
+      }
+      draw(now, local);
+    }
+
+    function draw(now, local) {
+      const dt = Math.min((now - lastT) * 0.001, 0.05); lastT = now;
+      const vis = clamp(w[0] + w[1] + w[2], 0, 1);     // fades everything in on first play
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // Picture 2 extras: axes and soft cluster halos
+      if (w[1] > 0.01) {
+        const x0 = emb.x - 10, y0 = emb.y + emb.h + 8, x1 = emb.x + emb.w + 10, yt = emb.y - 8;
+        ctx.strokeStyle = 'rgba(100,116,139,' + (0.5 * w[1]).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x0, yt); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0);
+        ctx.moveTo(x0 - 4, yt + 6); ctx.lineTo(x0, yt); ctx.lineTo(x0 + 4, yt + 6);
+        ctx.moveTo(x1 - 6, y0 - 4); ctx.lineTo(x1, y0); ctx.lineTo(x1 - 6, y0 + 4);
+        for (let k = 1; k < 8; k++) { const x = x0 + (x1 - x0) * k / 8; ctx.moveTo(x, y0); ctx.lineTo(x, y0 + 4); }
+        for (let k = 1; k < 4; k++) { const y = y0 - (y0 - yt) * k / 4; ctx.moveTo(x0, y); ctx.lineTo(x0 - 4, y); }
+        ctx.stroke();
+        ctx.globalAlpha = 0.55 * w[1];
+        const hr = Math.min(emb.w, emb.h) * 0.42;
+        emb.c.forEach((c, g) => ctx.drawImage(sprites[g], c.x - hr, c.y - hr, hr * 2, hr * 2));
+        ctx.globalAlpha = 1;
+      }
+
+      // Picture 3 extras: cell bodies, nuclei, and the agent's scan of one cell at a time
+      let agent = null;
+      if (w[2] > 0.01) {
+        const tA = local - MORPH * 0.8, seg = 900;
+        let cur = -1, u = 0;
+        if (act === 2 && tA > 0 && !reduce) { cur = Math.floor(tA / seg) % G; u = (tA % seg) / seg; }
+        cells.forEach((c, g) => {
+          const on = g === cur && u < 0.5 ? 1 - u / 0.5 : 0;
+          ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, TAU);
+          ctx.fillStyle = rgba(g, (0.08 + 0.1 * on) * w[2]); ctx.fill();
+          ctx.strokeStyle = rgba(g, (0.55 + 0.4 * on) * w[2]); ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.beginPath(); ctx.arc(c.x + R * 0.12, c.y - R * 0.06, R * 0.31, 0, TAU);
+          ctx.fillStyle = rgba(g, 0.2 * w[2]); ctx.fill();
+          if (g === cur && u < 0.5) {
+            const v = u / 0.5;
+            ctx.beginPath(); ctx.arc(c.x, c.y, R * (1.06 + 0.2 * v), 0, TAU);
+            ctx.strokeStyle = 'rgba(234,88,12,' + ((1 - v) * 0.7 * w[2]).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+        });
+        if (cur >= 0) {
+          const a = cells[cur], b = cells[(cur + 1) % G], k = u < 0.5 ? 0 : ease((u - 0.5) / 0.5);
+          const off = { x: -R * 0.28, y: R * 0.34 };
+          agent = { x: a.x + (b.x - a.x) * k + off.x, y: a.y + (b.y - a.y) * k + off.y, a: w[2] * clamp(tA / 300, 0, 1) };
+        }
+      }
+
+      // Picture 1 extras: the network's edges
+      if (w[0] > 0.01) {
+        ctx.lineWidth = 1;
+        for (const ed of edges) {
+          const a = P[ed.i], b = P[ed.j];
+          ctx.strokeStyle = ed.inter ? 'rgba(100,116,139,' + (0.38 * w[0]).toFixed(3) + ')' : rgba(a.g, 0.5 * w[0]);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+
+      // The particles themselves: glow, then a solid core
+      ctx.globalAlpha = 0.9 * vis;
+      for (const p of P) { const s = p.r * 5.5; ctx.drawImage(sprites[p.g], p.x - s, p.y - s, s * 2, s * 2); }
+      ctx.globalAlpha = vis;
+      for (const p of P) { ctx.fillStyle = COLORS[p.g]; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
+      ctx.globalAlpha = 1;
+
+      // Signals travelling along the network's edges
+      if (w[0] > 0.05 && !reduce && edges.length) {
+        for (const pu of pulses) {
+          pu.t += pu.v * dt;
+          if (pu.t > 1) { pu.t = 0; pu.e = (pu.e * 7 + 13) % edges.length; }
+          const ed = edges[pu.e], a = P[ed.i], b = P[ed.j];
+          const x = a.x + (b.x - a.x) * pu.t, y = a.y + (b.y - a.y) * pu.t, al = w[0] * Math.sin(pu.t * Math.PI);
+          ctx.globalAlpha = al;
+          ctx.drawImage(sprites[4], x - 8, y - 8, 16, 16);
+            ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, TAU); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // The agent: a bright point that visits each cell, leaving a short trail
+      if (agent) {
+        trail.push({ x: agent.x, y: agent.y }); if (trail.length > 18) trail.shift();
+        ctx.lineCap = 'round';
+        for (let k = 1; k < trail.length; k++) {
+          ctx.strokeStyle = 'rgba(234,88,12,' + (agent.a * 0.55 * k / trail.length).toFixed(3) + ')';
+          ctx.lineWidth = 2.4 * k / trail.length;
+          ctx.beginPath(); ctx.moveTo(trail[k - 1].x, trail[k - 1].y); ctx.lineTo(trail[k].x, trail[k].y); ctx.stroke();
+        }
+        ctx.globalAlpha = agent.a;
+        ctx.drawImage(sprites[4], agent.x - 20, agent.y - 20, 40, 40);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(agent.x, agent.y, 5.2, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(agent.x, agent.y, 3.6, 0, TAU); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function resize() {
+      const r = canvas.getBoundingClientRect(), nw = Math.round(r.width), nh = Math.round(r.height);
+      if (!nw || !nh || (nw === W && nh === H)) return;
+      W = nw; H = nh; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      build();
+      if (started) { goto(act, performance.now()); if (!running) frame(performance.now()); }
+    }
+
+    function tick(now) { if (!running) return; frame(now); requestAnimationFrame(tick); }
+    function play() {
+      if (running) return;
+      const now = performance.now();
+      if (!started) { started = true; goto(0, now); } else { actStart += now - pausedAt; }
+      lastT = now;
+      if (reduce) { frame(now); return; }
+      running = true; requestAnimationFrame(tick);
+    }
+    function pause() { if (running) { running = false; pausedAt = performance.now(); } }
+
+    steps.forEach((st, k) => st.addEventListener('click', () => {
+      if (!started) { started = true; }
+      const now = performance.now();
+      goto(k, now);
+      if (!running) frame(now);
+    }));
+
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? play() : pause()), { threshold: 0.15 }).observe(fig);
+    } else play();
+  })();
+
+  // Click a thumbnail to view the full figure
+  const viewer = document.getElementById('viewer');
+  const viewerImg = document.getElementById('viewer-img');
+  const viewerCaption = document.getElementById('viewer-caption');
+  const viewerLink = document.getElementById('viewer-link');
+  document.querySelectorAll('button.pub-thumb').forEach(btn => {
+    btn.addEventListener('click', () => {
+      viewerImg.src = btn.dataset.full;
+      viewerImg.alt = btn.querySelector('img').alt;
+      viewerCaption.textContent = btn.dataset.caption;
+      viewerLink.href = btn.dataset.link;
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => { viewerImg.removeAttribute('src'); });
 </script>
 
 </body>
