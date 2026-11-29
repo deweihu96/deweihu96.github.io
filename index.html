@@ -153,98 +153,75 @@
     .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* ── Publications ── */
-    .pub-list { display: flex; flex-direction: column; gap: 1.1rem; }
+    .pub-list { display: flex; flex-direction: column; }
     .pub {
       display: grid;
-      grid-template-columns: 288px 1fr;
-      gap: 1.6rem;
-      padding: 1.1rem;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--bg);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: start;
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--line);
+      border-radius: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
-    .pub:hover { border-color: #cfd8e6; box-shadow: 0 8px 28px rgba(16,35,63,0.07); }
+    .pub:last-child { border-bottom: none; }
+    .pub:hover { background: #f5f8fc; box-shadow: 0 6px 20px rgba(30,111,181,0.08); transform: translateY(-2px); }
     .pub-thumb {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 2 / 1.1;
+      display: block;
       width: 100%;
-      padding: 10px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
+      padding: 0;
+      border: 0;
+      background: none;
       cursor: zoom-in;
       font: inherit;
     }
     .pub-thumb img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      transition: transform 0.3s ease;
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .pub-thumb:hover img { transform: scale(1.04); }
+    .pub:hover .pub-thumb img { box-shadow: 0 6px 18px rgba(30,111,181,0.18); }
+    .pub-thumb:hover img { transform: scale(1.02); }
     .pub-thumb::after {
       content: "";
       position: absolute;
       right: 8px;
       bottom: 8px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
-      background: rgba(16,35,63,0.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2z'/%3E%3C/svg%3E") center / 16px no-repeat;
+      background: rgba(16,35,63,0.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2z'/%3E%3C/svg%3E") center / 15px no-repeat;
       opacity: 0;
       transition: opacity 0.2s;
     }
     .pub-thumb:hover::after, .pub-thumb:focus-visible::after { opacity: 1; }
-    .pub-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pub-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
-    .pub-body { display: flex; flex-direction: column; min-width: 0; padding: 0.15rem 0; }
-    .pub-title {
-      font-size: 1.04rem;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--ink);
-    }
+    .pub-body { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
+    .pub-title { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); margin-bottom: 8px; }
     .pub-title a { color: inherit; }
     .pub-title a:hover { color: var(--accent); }
-    .pub-authors { margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted); }
-    .pub-authors strong { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(30,111,181,0.45); text-underline-offset: 3px; }
-    .pub-venue { margin-top: 0.15rem; font-size: 0.88rem; color: var(--muted); font-style: italic; }
+    .pub-authors { font-size: 13.5px; line-height: 1.45; color: var(--text); }
+    .pub-authors strong { font-weight: 700; color: #0b1626; }
     .pub-footer {
       margin-top: auto;
-      padding-top: 0.8rem;
+      padding-top: 12px;
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      font-size: 13.5px;
     }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-      letter-spacing: 0.01em;
-    }
-    .badge.revision  { background: #e7f0fb; color: #1c5a96; }
-    .badge.published { background: #e3f4ea; color: #1e6b3f; }
-    .pub-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--muted);
-      padding: 0.18rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .pub-link:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
-    .pub-link svg.icon { width: 12px; height: 12px; }
+    .pub-links { color: var(--muted); }
+    .pub-links a { color: var(--accent); font-weight: 600; }
+    .pub-venue { margin-left: auto; text-align: right; font-style: italic; font-weight: 600; color: #0b2340; }
 
     /* ── Education & Experience: two-column grid ── */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
@@ -327,7 +304,7 @@
 
     /* ── Responsive ── */
     @media (max-width: 860px) {
-      .pub { grid-template-columns: 220px 1fr; gap: 1.2rem; }
+      .pub { grid-template-columns: 220px 1fr; gap: 20px; }
     }
     @media (max-width: 700px) {
       .two-col { grid-template-columns: 1fr; }
@@ -341,8 +318,9 @@
       .hero { grid-template-columns: 1fr; gap: 1.4rem; padding-top: 2.2rem; justify-items: start; }
       .hero-photo { width: 120px; height: 120px; }
       .hero h1 { font-size: 2.1rem; }
-      .pub { grid-template-columns: 1fr; gap: 0.9rem; padding: 0.9rem; }
-      .pub-thumb { aspect-ratio: 2 / 1; }
+      .pub { grid-template-columns: 1fr; gap: 12px; padding: 16px 4px; }
+      .pub:hover { transform: none; }
+      .pub-venue { margin-left: 0; text-align: left; }
       .section-head { flex-direction: column; gap: 0.2rem; }
     }
     @media (max-width: 400px) {
@@ -359,7 +337,6 @@
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5 12 0z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.24 2.36 4.24 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.55V9H3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></symbol>
 </svg>
 
 <!-- ── Top nav ── -->
@@ -429,11 +406,9 @@
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://www.biorxiv.org/content/10.64898/2026.08.07.743481v1" target="_blank" rel="noopener">SLIM: A small linear model with STRING embeddings for single-cell genetic perturbation prediction</a></h3>
           <p class="pub-authors"><strong>Hu D</strong>*, Pielies Avellí M*, Jensen LJ, Rasmussen S.</p>
-          <p class="pub-venue">bioRxiv 2026.08.07.743481 (2026)</p>
           <div class="pub-footer">
-            <span class="badge revision">Preprint</span>
-            <a class="pub-link" href="https://www.biorxiv.org/content/10.64898/2026.08.07.743481v1" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg>Preprint</a>
-            <a class="pub-link" href="https://github.com/RasmussenLab/SLIM" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Code</a>
+            <span class="pub-links">[<a href="https://www.biorxiv.org/content/10.64898/2026.08.07.743481v1" target="_blank" rel="noopener">Preprint</a>] [<a href="https://github.com/RasmussenLab/SLIM" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">bioRxiv 2026.08.07.743481 (2026)</span>
           </div>
         </div>
       </article>
@@ -445,11 +420,9 @@
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://www.medrxiv.org/content/10.64898/2026.08.14.26360447v1" target="_blank" rel="noopener">Contrastive alignment transfers proteomic predictive signals to metabolomics data</a></h3>
           <p class="pub-authors"><strong>Hu D</strong>, Rohrer C, Pielies Avellí M, Merino J, Jensen LJ, Rasmussen S.</p>
-          <p class="pub-venue">medRxiv 2026.08.14.26360447 (2026)</p>
           <div class="pub-footer">
-            <span class="badge revision">Preprint</span>
-            <a class="pub-link" href="https://www.medrxiv.org/content/10.64898/2026.08.14.26360447v1" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg>Preprint</a>
-            <a class="pub-link" href="https://github.com/RasmussenLab/AugMent" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Code</a>
+            <span class="pub-links">[<a href="https://www.medrxiv.org/content/10.64898/2026.08.14.26360447v1" target="_blank" rel="noopener">Preprint</a>] [<a href="https://github.com/RasmussenLab/AugMent" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">medRxiv 2026.08.14.26360447 (2026)</span>
           </div>
         </div>
       </article>
@@ -461,11 +434,9 @@
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://www.nature.com/articles/s41540-026-00746-8" target="_blank" rel="noopener">Molecular maps of diseases from omics data and network embeddings</a></h3>
           <p class="pub-authors"><strong>Hu D</strong>*, Schaap-Johansen A-L*, Villarroel J, Ekebjærg C, Rasmussen S, Hansen DH, Wernersson R, Jensen LJ.</p>
-          <p class="pub-venue">npj Systems Biology and Applications 12, 746 (2026)</p>
           <div class="pub-footer">
-            <span class="badge published">Published</span>
-            <a class="pub-link" href="https://www.nature.com/articles/s41540-026-00746-8" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg>Paper</a>
-            <a class="pub-link" href="https://github.com/larsjuhljensen/net2rank" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Code</a>
+            <span class="pub-links">[<a href="https://www.nature.com/articles/s41540-026-00746-8" target="_blank" rel="noopener">Paper</a>] [<a href="https://github.com/larsjuhljensen/net2rank" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">npj Systems Biology and Applications 12, 746 (2026)</span>
           </div>
         </div>
       </article>
@@ -477,11 +448,9 @@
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://doi.org/10.1093/bioinformatics/btaf496" target="_blank" rel="noopener">SPACE: STRING proteins as complementary embeddings</a></h3>
           <p class="pub-authors"><strong>Hu D</strong>, Szklarczyk D, von Mering C, Jensen LJ.</p>
-          <p class="pub-venue">Bioinformatics 41(9):btaf496 (2025)</p>
           <div class="pub-footer">
-            <span class="badge published">Published</span>
-            <a class="pub-link" href="https://doi.org/10.1093/bioinformatics/btaf496" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg>Paper</a>
-            <a class="pub-link" href="https://github.com/deweihu96/SPACE" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Code</a>
+            <span class="pub-links">[<a href="https://doi.org/10.1093/bioinformatics/btaf496" target="_blank" rel="noopener">Paper</a>] [<a href="https://github.com/deweihu96/SPACE" target="_blank" rel="noopener">Code</a>]</span>
+            <span class="pub-venue">Bioinformatics 41(9):btaf496 (2025)</span>
           </div>
         </div>
       </article>
@@ -493,10 +462,9 @@
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" target="_blank" rel="noopener">Genome-wide rules of transcription factor cooperativity revealed through in silico binding site ablation</a></h3>
           <p class="pub-authors">He X, Einarsson H, Páleníková P, Rennie S, <strong>Hu D</strong>, Cui R, Vaagensø C, Lage K, Krautz R, Andersson R.</p>
-          <p class="pub-venue">bioRxiv 2025.06.19.660093 — Under revision at Nature Communications</p>
           <div class="pub-footer">
-            <span class="badge revision">Under Revision</span>
-            <a class="pub-link" href="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg>Preprint</a>
+            <span class="pub-links">[<a href="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" target="_blank" rel="noopener">Preprint</a>]</span>
+            <span class="pub-venue">bioRxiv 2025.06.19.660093 — Under revision at Nature Communications</span>
           </div>
         </div>
       </article>
@@ -508,10 +476,9 @@
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://academic.oup.com/nar/article/53/D1/D730/7900038" target="_blank" rel="noopener">The STRING database in 2025: protein networks with directionality of regulation</a></h3>
           <p class="pub-authors">Szklarczyk D, Nastou K, Koutrouli M, Kirsch R, Mehryary F, Hachilif R, …, <strong>Hu D</strong>, …, von Mering C.</p>
-          <p class="pub-venue">Nucleic Acids Research 53(D1):D730–D737 (2025)</p>
           <div class="pub-footer">
-            <span class="badge published">Published</span>
-            <a class="pub-link" href="https://academic.oup.com/nar/article/53/D1/D730/7900038" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg>Paper</a>
+            <span class="pub-links">[<a href="https://academic.oup.com/nar/article/53/D1/D730/7900038" target="_blank" rel="noopener">Paper</a>]</span>
+            <span class="pub-venue">Nucleic Acids Research 53(D1):D730–D737 (2025)</span>
           </div>
         </div>
       </article>
