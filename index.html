@@ -169,7 +169,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
     }
-    .rm-flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: stretch; }
+    .rm-flow { display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr; align-items: stretch; }
     .rm-stage {
       --c: var(--accent);
       --c-soft: var(--accent-soft);
@@ -179,9 +179,9 @@
       border-radius: 12px;
       padding: 14px 16px 16px;
     }
-    .rm-data  { --c: #0f766e; --c-soft: #e3f3f0; }
-    .rm-model { --c: #1e6fb5; --c-soft: #e7f0fb; }
-    .rm-bio   { --c: #c2410c; --c-soft: #fdeee4; }
+    .rm-data  { --c: #0f766e; --c-soft: #e3f3f0; --c-glow: rgba(15,118,110,0.45); }
+    .rm-model { --c: #1e6fb5; --c-soft: #e7f0fb; --c-glow: rgba(30,111,181,0.45); }
+    .rm-bio   { --c: #c2410c; --c-soft: #fdeee4; --c-glow: rgba(194,65,12,0.45); }
     .rm-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .rm-icon {
       display: grid;
@@ -211,7 +211,9 @@
     .rm-stage li.now { font-weight: 600; color: var(--ink); }
     .rm-stage li.now::before { opacity: 1; box-shadow: 0 0 0 3px var(--c-soft); }
     .rm-arrow { display: grid; place-items: center; color: #9aa8bb; }
-    .rm-arrow svg { width: 20px; height: 20px; }
+    .rm-arrow svg { width: 40px; height: 24px; overflow: visible; }
+    .rm-line { stroke-dasharray: 3 4; }
+    .rm-dot { fill: var(--accent); stroke: none; opacity: 0; }
     .rm-focus {
       display: flex;
       align-items: center;
@@ -231,6 +233,53 @@
       padding: 1px 10px;
       border-radius: 999px;
       background: rgba(255,255,255,0.15);
+    }
+
+    /* Research figure animation: the stages reveal in order when scrolled into view,
+       then a highlight travels data → methods → biology → current focus in a 10s loop.
+       The .rm-ready / .rm-in classes are set by the script at the end of the page. */
+    .rm-ready .rm-stage,
+    .rm-ready .rm-arrow,
+    .rm-ready .rm-focus { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .rm-in .rm-stage,
+    .rm-in .rm-arrow,
+    .rm-in .rm-focus { opacity: 1; transform: none; }
+    .rm-in .rm-flow > :nth-child(2) { transition-delay: 0.18s; }
+    .rm-in .rm-flow > :nth-child(3) { transition-delay: 0.36s; }
+    .rm-in .rm-flow > :nth-child(4) { transition-delay: 0.54s; }
+    .rm-in .rm-flow > :nth-child(5) { transition-delay: 0.72s; }
+    .rm-in .rm-focus { transition-delay: 0.95s; }
+
+    .rm-in .rm-stage { animation: rm-glow 10s ease-in-out 1.8s infinite; }
+    .rm-in .rm-model { animation-delay: 4.3s; }
+    .rm-in .rm-bio { animation-delay: 6.8s; }
+    .rm-in .rm-focus { animation: rm-band 10s ease-in-out 1.8s infinite; }
+    .rm-in .rm-line { animation: rm-dash 1.1s linear infinite; }
+    .rm-in .rm-dot { animation: rm-travel 10s linear 3.7s infinite; }
+    .rm-in .rm-flow > :nth-child(4) .rm-dot { animation-delay: 6.2s; }
+    .rm-in .rm-stage li.now::before { animation: rm-pulse 2.4s ease-out infinite; }
+    @keyframes rm-glow {
+      0%, 28%, 100% { box-shadow: 0 0 0 0 transparent; translate: 0 0; }
+      5%, 22% { box-shadow: 0 12px 26px -10px var(--c-glow), 0 0 0 1.5px var(--c); translate: 0 -3px; }
+    }
+    @keyframes rm-band {
+      0%, 72%, 100% { box-shadow: 0 0 0 0 transparent; }
+      79%, 93% { box-shadow: 0 0 0 3px rgba(30,111,181,0.4), 0 12px 24px -10px rgba(16,35,63,0.55); }
+    }
+    @keyframes rm-dash { to { stroke-dashoffset: -7; } }
+    @keyframes rm-travel {
+      0% { opacity: 0; transform: translateX(0); }
+      1% { opacity: 1; }
+      8% { opacity: 1; transform: translateX(27px); }
+      10%, 100% { opacity: 0; transform: translateX(27px); }
+    }
+    @keyframes rm-pulse {
+      0% { box-shadow: 0 0 0 0 var(--c-glow); }
+      70%, 100% { box-shadow: 0 0 0 7px transparent; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .research-map, .research-map * , .research-map *::before { animation: none !important; transition: none !important; }
+      .rm-ready .rm-stage, .rm-ready .rm-arrow, .rm-ready .rm-focus { opacity: 1; transform: none; }
     }
 
     /* ── Publications ── */
@@ -405,7 +454,7 @@
       .pub-venue { margin-left: 0; text-align: left; }
       .section-head { flex-direction: column; gap: 0.2rem; }
       .rm-flow { grid-template-columns: 1fr; }
-      .rm-arrow { height: 26px; }
+      .rm-arrow { height: 44px; }
       .rm-arrow svg { transform: rotate(90deg); }
       .research-map { padding: 12px; }
       .cv-list li { grid-template-columns: 1fr auto; grid-template-areas: "date loc" "text text"; padding: 6px 0; }
@@ -493,7 +542,7 @@
             <li class="now">Single-cell &amp; perturbation data</li>
           </ul>
         </div>
-        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="rm-line" d="M4 12h28"/><path d="M27 6l6 6-6 6"/><circle class="rm-dot" cx="5" cy="12" r="3"/></svg></div>
         <div class="rm-stage rm-model">
           <div class="rm-head">
             <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
@@ -506,7 +555,7 @@
             <li class="now">AI agents</li>
           </ul>
         </div>
-        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="rm-line" d="M4 12h28"/><path d="M27 6l6 6-6 6"/><circle class="rm-dot" cx="5" cy="12" r="3"/></svg></div>
         <div class="rm-stage rm-bio">
           <div class="rm-head">
             <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 6-8 10.6-8 10.6z"/><path d="M7.5 12.5h2.5l1.2-2.5 2 4.5 1.3-2h2"/></svg></span>
@@ -671,6 +720,15 @@
     });
   }, { rootMargin: '-20% 0px -70% 0px' });
   document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+
+  // Research figure: reveal when it scrolls into view, then the CSS loop runs
+  const researchMap = document.querySelector('.research-map');
+  if (researchMap && 'IntersectionObserver' in window) {
+    researchMap.classList.add('rm-ready');
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some(e => e.isIntersecting)) { researchMap.classList.add('rm-in'); obs.disconnect(); }
+    }, { threshold: 0.25 }).observe(researchMap);
+  }
 
   // Click a thumbnail to view the full figure
   const viewer = document.getElementById('viewer');
