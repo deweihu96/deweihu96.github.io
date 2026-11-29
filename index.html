@@ -21,6 +21,10 @@
       --accent-soft: #eaf2fb;
       --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      /* Text sizes shared across sections (match the publication list) */
+      --fs-main: 15px;
+      --fs-sub: 13.5px;
+      --fs-meta: 12.5px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -66,7 +70,7 @@
     .nav-name:hover { text-decoration: none; }
     .nav-sections { display: flex; gap: 0.15rem; }
     .nav-sections a {
-      font-size: 0.86rem;
+      font-size: var(--fs-sub);
       font-weight: 500;
       color: var(--muted);
       padding: 0.35rem 0.7rem;
@@ -97,36 +101,66 @@
     }
     .section-note { font-size: 0.8rem; color: var(--faint); }
 
-    /* ── Hero ── */
-    .hero {
-      display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: 2.5rem;
-      align-items: start;
-      padding-top: 3.5rem;
+    /* ── Name card ── */
+    .cover {
+      background:
+        radial-gradient(900px 260px at 50% -30%, rgba(30,111,181,0.16), transparent 70%),
+        linear-gradient(180deg, #e9f1fa 0%, #f5f8fc 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 44px 24px;
     }
-    .hero-photo {
-      width: 168px;
-      height: 168px;
-      border-radius: 50%;
+    .namecard {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 30px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(16,35,63,0.10);
+    }
+    .namecard-photo {
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 3px solid var(--ink);
       object-fit: cover;
       object-position: center top;
-      box-shadow: 0 0 0 6px var(--bg-soft), 0 10px 30px rgba(16,35,63,0.12);
     }
-    .hero h1 {
+    .namecard h1 {
       font-family: var(--serif);
-      font-size: 2.6rem;
-      line-height: 1.1;
+      font-size: 2rem;
+      line-height: 1.15;
       font-weight: 700;
       color: var(--ink);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
-    .hero .role { margin-top: 0.45rem; font-size: 1rem; color: var(--muted); }
-    .hero-bio { margin-top: 1.2rem; max-width: 66ch; }
-    .hero-bio p + p { margin-top: 0.75rem; }
-    .interests { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.2rem; }
+    .namecard-titles { margin-top: 8px; font-size: var(--fs-main); line-height: 1.6; color: var(--text); }
+    .namecard-links { display: flex; gap: 10px; margin-top: 14px; }
+    .namecard-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #d5dbe5;
+      color: var(--ink);
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+    }
+    .namecard-links a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-1px); text-decoration: none; }
+    .namecard-links svg.icon { width: 17px; height: 17px; }
+
+    /* ── About ── */
+    .about-body p { font-size: var(--fs-main); line-height: 1.7; max-width: 78ch; }
+    .about-body p + p { margin-top: 0.8rem; }
+    .interests { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
     .interests span {
-      font-size: 0.78rem;
+      font-size: var(--fs-meta);
       font-weight: 500;
       color: var(--ink);
       background: var(--bg-soft);
@@ -134,23 +168,6 @@
       padding: 0.2rem 0.7rem;
       border-radius: 999px;
     }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--ink);
-      background: var(--bg);
-      border: 1px solid #d5dbe5;
-      padding: 0.42rem 0.9rem;
-      border-radius: 8px;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
-    }
-    .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); text-decoration: none; }
-    .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* ── Publications ── */
     .pub-list { display: flex; flex-direction: column; }
@@ -235,16 +252,16 @@
       border: 1px solid #e2e8f0;
       border-radius: 8px;
     }
-    .entry-item h3 { font-size: 0.88rem; font-weight: 700; color: #0f2d56; }
-    .entry-item .sub { font-size: 0.8rem; color: #4a5568; font-style: italic; }
-    .entry-item .meta { font-size: 0.73rem; color: #a0aec0; margin-top: 0.25rem; }
+    .entry-item h3 { font-size: var(--fs-main); font-weight: 600; color: #0f2d56; }
+    .entry-item .sub { font-size: var(--fs-sub); color: #4a5568; font-style: italic; }
+    .entry-item .meta { font-size: var(--fs-meta); color: #a0aec0; margin-top: 0.25rem; }
 
     /* ── Footer ── */
     footer {
       margin-top: 4rem;
       padding: 1.5rem 0 0;
       border-top: 1px solid var(--line);
-      font-size: 0.8rem;
+      font-size: var(--fs-meta);
       color: var(--faint);
       display: flex;
       justify-content: space-between;
@@ -315,9 +332,11 @@
       .nav-sections a { padding: 0.3rem 0.45rem; font-size: 0.8rem; }
       .page { padding: 0 16px 3rem; }
       section { padding-top: 2.5rem; }
-      .hero { grid-template-columns: 1fr; gap: 1.4rem; padding-top: 2.2rem; justify-items: start; }
-      .hero-photo { width: 120px; height: 120px; }
-      .hero h1 { font-size: 2.1rem; }
+      .cover { padding: 28px 16px; }
+      .namecard { flex-direction: column; text-align: center; gap: 14px; padding: 22px 18px; }
+      .namecard-photo { width: 112px; height: 112px; }
+      .namecard h1 { font-size: 1.75rem; }
+      .namecard-links { justify-content: center; }
       .pub { grid-template-columns: 1fr; gap: 12px; padding: 16px 4px; }
       .pub:hover { transform: none; }
       .pub-venue { margin-left: 0; text-align: left; }
@@ -352,42 +371,51 @@
   </div>
 </nav>
 
+<header class="cover">
+  <div class="namecard">
+    <img class="namecard-photo" src="dewei-photo.png" alt="Portrait of Dewei Hu" />
+    <div>
+      <h1>Dewei Hu</h1>
+      <p class="namecard-titles">
+        Postdoc @ NNF Center for Basic Metabolic Research<br />
+        PhD @ University of Copenhagen
+      </p>
+      <div class="namecard-links">
+        <a href="mailto:dewei.hu@sund.ku.dk" title="dewei.hu@sund.ku.dk" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+        <a href="https://github.com/deweihu96" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=deweihu96" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg class="icon"><use href="#i-scholar"/></svg></a>
+        <a href="https://www.linkedin.com/in/dewei-hu-65a717197/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main class="page">
 
   <!-- About -->
-  <section id="about" class="hero">
-    <img class="hero-photo" src="dewei-photo.png" alt="Portrait of Dewei Hu" />
-    <div>
-      <h1>Dewei Hu</h1>
-      <p class="role">Postdoc · NNF Center for Basic Metabolic Research, University of Copenhagen</p>
-      <div class="hero-bio">
-        <p>
-          I am a postdoc working with
-          <a href="https://scholar.google.com/citations?user=fh52UsQAAAAJ&hl=da" target="_blank" rel="noopener">Simon Rasmussen</a> and
-          <a href="https://scholar.google.com/citations?user=S-ZRIq4AAAAJ&hl=en" target="_blank" rel="noopener">Tune Pers</a>,
-          where we work on <strong>AI agents and single-cell foundation models for obesity</strong>.
-        </p>
-        <p>
-          Before that, I did my PhD in Bioinformatics &amp; Network Biology with Simon Rasmussen and
-          <a href="https://scholar.google.com/citations?user=zXAyIo0AAAAJ&hl=en" target="_blank" rel="noopener">Lars Juhl Jensen</a>,
-          on representation learning for biological networks and multi-omics integration.
-          This included integrating metabolomics, proteomics, and protein interaction networks at a population scale,
-          and building cross-species protein embeddings on the <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> database.
-        </p>
-      </div>
-      <div class="interests" aria-label="Research interests">
-        <span>AI agents</span>
-        <span>Single-cell foundation models</span>
-        <span>Network biology</span>
-        <span>Multi-omics integration</span>
-        <span>Representation learning</span>
-      </div>
-      <div class="hero-links">
-        <a class="btn primary" href="mailto:dewei.hu@sund.ku.dk"><svg class="icon"><use href="#i-mail"/></svg>dewei.hu@sund.ku.dk</a>
-        <a class="btn" href="https://github.com/deweihu96" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=deweihu96" target="_blank" rel="noopener"><svg class="icon"><use href="#i-scholar"/></svg>Google Scholar</a>
-        <a class="btn" href="https://www.linkedin.com/in/dewei-hu-65a717197/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      </div>
+  <section id="about">
+    <div class="section-head"><h2>About</h2></div>
+    <div class="about-body">
+      <p>
+        I am a postdoc working with
+        <a href="https://scholar.google.com/citations?user=fh52UsQAAAAJ&hl=da" target="_blank" rel="noopener">Simon Rasmussen</a> and
+        <a href="https://scholar.google.com/citations?user=S-ZRIq4AAAAJ&hl=en" target="_blank" rel="noopener">Tune Pers</a>,
+        where we work on <strong>AI agents and single-cell foundation models for obesity</strong>.
+      </p>
+      <p>
+        Before that, I did my PhD in Bioinformatics &amp; Network Biology with Simon Rasmussen and
+        <a href="https://scholar.google.com/citations?user=zXAyIo0AAAAJ&hl=en" target="_blank" rel="noopener">Lars Juhl Jensen</a>,
+        on representation learning for biological networks and multi-omics integration.
+        This included integrating metabolomics, proteomics, and protein interaction networks at a population scale,
+        and building cross-species protein embeddings on the <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> database.
+      </p>
+    </div>
+    <div class="interests" aria-label="Research interests">
+      <span>AI agents</span>
+      <span>Single-cell foundation models</span>
+      <span>Network biology</span>
+      <span>Multi-omics integration</span>
+      <span>Representation learning</span>
     </div>
   </section>
 
@@ -495,7 +523,7 @@
         <div>
           <h3>University of Copenhagen</h3>
           <div class="sub">PhD in Bioinformatics &amp; Network Biology</div>
-          <div class="sub" style="font-style:normal;color:#718096;font-size:0.76rem;">NNF Center for Protein Research / CBMR</div>
+          <div class="sub" style="font-style:normal;color:#718096;font-size:var(--fs-meta);">NNF Center for Protein Research / CBMR</div>
         </div>
         <div class="meta">2022 – 2026 · Copenhagen, Denmark</div>
       </div>
