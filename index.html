@@ -161,126 +161,49 @@
     .about-body p { font-size: var(--fs-main); line-height: 1.7; }
     .about-body p + p { margin-top: 0.8rem; }
 
-    /* ── Research overview figure ── */
-    .research-map {
+    /* ── Research overview: animated canvas (network → embedding space → cells) ── */
+    .research-viz {
       margin-top: 1.25rem;
-      padding: 18px;
-      background: linear-gradient(180deg, #f7f9fc 0%, #f1f5fa 100%);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      color: #dbe7f7;
+      background: radial-gradient(120% 150% at 18% 0%, #1a3f78 0%, #0e2347 42%, #0a1830 100%);
+      box-shadow: 0 16px 36px -20px rgba(10,24,48,0.7);
     }
-    .rm-flow { display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr; align-items: stretch; }
-    .rm-stage {
-      --c: var(--accent);
-      --c-soft: var(--accent-soft);
-      background: #fff;
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--c);
-      border-radius: 12px;
-      padding: 14px 16px 16px;
+    .rv-stage { display: none; height: clamp(250px, 30vw, 320px); }
+    .rv-on .rv-stage { display: block; }
+    .rv-stage canvas { display: block; width: 100%; height: 100%; }
+    .rv-steps { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .rv-on .rv-steps { border-top: 1px solid rgba(255,255,255,0.09); }
+    .rv-step {
+      position: relative;
+      display: block;
+      padding: 12px 18px 15px;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: opacity 0.35s ease, background 0.2s ease;
     }
-    .rm-data  { --c: #0f766e; --c-soft: #e3f3f0; --c-glow: rgba(15,118,110,0.45); }
-    .rm-model { --c: #1e6fb5; --c-soft: #e7f0fb; --c-glow: rgba(30,111,181,0.45); }
-    .rm-bio   { --c: #c2410c; --c-soft: #fdeee4; --c-glow: rgba(194,65,12,0.45); }
-    .rm-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .rm-icon {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--c-soft);
-      color: var(--c);
-    }
-    .rm-icon svg { width: 20px; height: 20px; }
-    .rm-head h3 { font-size: var(--fs-main); font-weight: 600; color: var(--ink); line-height: 1.3; }
-    .rm-stage ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .rm-stage li { position: relative; padding-left: 16px; font-size: var(--fs-sub); line-height: 1.4; color: var(--text); }
-    .rm-stage li::before {
+    .rv-step + .rv-step { border-left: 1px solid rgba(255,255,255,0.09); }
+    .rv-on .rv-step { opacity: 0.5; }
+    .rv-on .rv-step.active, .rv-on .rv-step:hover { opacity: 1; }
+    .rv-step:hover { background: rgba(255,255,255,0.04); }
+    .rv-step:focus-visible { outline: 2px solid #93c5fd; outline-offset: -3px; }
+    .rv-step::before {
       content: "";
       position: absolute;
-      left: 1px;
-      top: 0.42em;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      left: 0;
+      top: -1px;
+      height: 2px;
+      width: calc(var(--p, 0) * 100%);
       background: var(--c);
-      opacity: 0.45;
     }
-    .rm-stage li.now { font-weight: 600; color: var(--ink); }
-    .rm-stage li.now::before { opacity: 1; box-shadow: 0 0 0 3px var(--c-soft); }
-    .rm-arrow { display: grid; place-items: center; color: #9aa8bb; }
-    .rm-arrow svg { width: 40px; height: 24px; overflow: visible; }
-    .rm-line { stroke-dasharray: 3 4; }
-    .rm-dot { fill: var(--accent); stroke: none; opacity: 0; }
-    .rm-focus {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--ink);
-      color: #fff;
-      font-size: var(--fs-sub);
-      font-weight: 500;
-    }
-    .rm-focus-label {
-      font-size: var(--fs-meta);
-      font-weight: 600;
-      padding: 1px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.15);
-    }
-
-    /* Research figure animation: the stages reveal in order when scrolled into view,
-       then a highlight travels data → methods → biology → current focus in a 10s loop.
-       The .rm-ready / .rm-in classes are set by the script at the end of the page. */
-    .rm-ready .rm-stage,
-    .rm-ready .rm-arrow,
-    .rm-ready .rm-focus { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .rm-in .rm-stage,
-    .rm-in .rm-arrow,
-    .rm-in .rm-focus { opacity: 1; transform: none; }
-    .rm-in .rm-flow > :nth-child(2) { transition-delay: 0.18s; }
-    .rm-in .rm-flow > :nth-child(3) { transition-delay: 0.36s; }
-    .rm-in .rm-flow > :nth-child(4) { transition-delay: 0.54s; }
-    .rm-in .rm-flow > :nth-child(5) { transition-delay: 0.72s; }
-    .rm-in .rm-focus { transition-delay: 0.95s; }
-
-    .rm-in .rm-stage { animation: rm-glow 10s ease-in-out 1.8s infinite; }
-    .rm-in .rm-model { animation-delay: 4.3s; }
-    .rm-in .rm-bio { animation-delay: 6.8s; }
-    .rm-in .rm-focus { animation: rm-band 10s ease-in-out 1.8s infinite; }
-    .rm-in .rm-line { animation: rm-dash 1.1s linear infinite; }
-    .rm-in .rm-dot { animation: rm-travel 10s linear 3.7s infinite; }
-    .rm-in .rm-flow > :nth-child(4) .rm-dot { animation-delay: 6.2s; }
-    .rm-in .rm-stage li.now::before { animation: rm-pulse 2.4s ease-out infinite; }
-    @keyframes rm-glow {
-      0%, 28%, 100% { box-shadow: 0 0 0 0 transparent; translate: 0 0; }
-      5%, 22% { box-shadow: 0 12px 26px -10px var(--c-glow), 0 0 0 1.5px var(--c); translate: 0 -3px; }
-    }
-    @keyframes rm-band {
-      0%, 72%, 100% { box-shadow: 0 0 0 0 transparent; }
-      79%, 93% { box-shadow: 0 0 0 3px rgba(30,111,181,0.4), 0 12px 24px -10px rgba(16,35,63,0.55); }
-    }
-    @keyframes rm-dash { to { stroke-dashoffset: -7; } }
-    @keyframes rm-travel {
-      0% { opacity: 0; transform: translateX(0); }
-      1% { opacity: 1; }
-      8% { opacity: 1; transform: translateX(27px); }
-      10%, 100% { opacity: 0; transform: translateX(27px); }
-    }
-    @keyframes rm-pulse {
-      0% { box-shadow: 0 0 0 0 var(--c-glow); }
-      70%, 100% { box-shadow: 0 0 0 7px transparent; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .research-map, .research-map * , .research-map *::before { animation: none !important; transition: none !important; }
-      .rm-ready .rm-stage, .rm-ready .rm-arrow, .rm-ready .rm-focus { opacity: 1; transform: none; }
-    }
+    .rv-num { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--c); font-variant-numeric: tabular-nums; }
+    .rv-title { display: block; margin-top: 2px; font-size: var(--fs-main); font-weight: 600; color: #fff; line-height: 1.35; }
+    .rv-desc { display: block; margin-top: 3px; font-size: var(--fs-meta); line-height: 1.45; color: #a9bdd8; }
 
     /* ── Publications ── */
     .pub-list { display: flex; flex-direction: column; }
@@ -453,10 +376,10 @@
       .pub:hover { transform: none; }
       .pub-venue { margin-left: 0; text-align: left; }
       .section-head { flex-direction: column; gap: 0.2rem; }
-      .rm-flow { grid-template-columns: 1fr; }
-      .rm-arrow { height: 44px; }
-      .rm-arrow svg { transform: rotate(90deg); }
-      .research-map { padding: 12px; }
+      .rv-stage { height: 270px; }
+      .rv-steps { grid-template-columns: 1fr; }
+      .rv-step { padding: 10px 16px 12px; }
+      .rv-step + .rv-step { border-left: 0; border-top: 1px solid rgba(255,255,255,0.09); }
       .cv-list li { grid-template-columns: 1fr auto; grid-template-areas: "date loc" "text text"; padding: 6px 0; }
     }
     @media (max-width: 400px) {
@@ -528,50 +451,24 @@
         and building cross-species protein embeddings on the <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> database.
       </p>
     </div>
-    <figure class="research-map" aria-label="Overview of my research">
-      <div class="rm-flow">
-        <div class="rm-stage rm-data">
-          <div class="rm-head">
-            <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6.2l7 .6M7.2 8.2l3.6 7.5M16.8 9.3l-3.6 6.4"/></svg></span>
-            <h3>Biological data</h3>
-          </div>
-          <ul>
-            <li>Protein interaction networks (STRING)</li>
-            <li>Proteomics &amp; metabolomics at population scale</li>
-            <li>Disease omics: GWAS, RNA-seq</li>
-            <li class="now">Single-cell &amp; perturbation data</li>
-          </ul>
-        </div>
-        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="rm-line" d="M4 12h28"/><path d="M27 6l6 6-6 6"/><circle class="rm-dot" cx="5" cy="12" r="3"/></svg></div>
-        <div class="rm-stage rm-model">
-          <div class="rm-head">
-            <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
-            <h3>AI &amp; representation learning</h3>
-          </div>
-          <ul>
-            <li>Network &amp; cross-species protein embeddings</li>
-            <li>Contrastive alignment across omics</li>
-            <li class="now">Single-cell foundation models</li>
-            <li class="now">AI agents</li>
-          </ul>
-        </div>
-        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="rm-line" d="M4 12h28"/><path d="M27 6l6 6-6 6"/><circle class="rm-dot" cx="5" cy="12" r="3"/></svg></div>
-        <div class="rm-stage rm-bio">
-          <div class="rm-head">
-            <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 6-8 10.6-8 10.6z"/><path d="M7.5 12.5h2.5l1.2-2.5 2 4.5 1.3-2h2"/></svg></span>
-            <h3>Biology &amp; medicine</h3>
-          </div>
-          <ul>
-            <li>Disease gene maps</li>
-            <li>Disease risk prediction</li>
-            <li>Perturbation response prediction</li>
-            <li class="now">Obesity &amp; metabolic disease</li>
-          </ul>
-        </div>
-      </div>
-      <figcaption class="rm-focus">
-        <span class="rm-focus-label">Current focus</span>
-        <span>AI agents and single-cell foundation models for obesity</span>
+    <figure class="research-viz" aria-label="Animated overview of my research: biological networks and multi-omics data are turned into learned representations, which are used to model cells and disease.">
+      <div class="rv-stage"><canvas aria-hidden="true"></canvas></div>
+      <figcaption class="rv-steps">
+        <button type="button" class="rv-step" style="--c:#5eead4">
+          <span class="rv-num">01</span>
+          <span class="rv-title">Biological networks &amp; multi-omics</span>
+          <span class="rv-desc">Protein interaction networks, proteomics and metabolomics at population scale</span>
+        </button>
+        <button type="button" class="rv-step" style="--c:#60a5fa">
+          <span class="rv-num">02</span>
+          <span class="rv-title">Representation learning</span>
+          <span class="rv-desc">Embeddings that connect networks, species and omics layers</span>
+        </button>
+        <button type="button" class="rv-step" style="--c:#fbbf24">
+          <span class="rv-num">03</span>
+          <span class="rv-title">Cells &amp; disease</span>
+          <span class="rv-desc">AI agents and single-cell foundation models for obesity</span>
+        </button>
       </figcaption>
     </figure>
   </section>
@@ -721,14 +618,289 @@
   }, { rootMargin: '-20% 0px -70% 0px' });
   document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
 
-  // Research figure: reveal when it scrolls into view, then the CSS loop runs
-  const researchMap = document.querySelector('.research-map');
-  if (researchMap && 'IntersectionObserver' in window) {
-    researchMap.classList.add('rm-ready');
-    new IntersectionObserver((entries, obs) => {
-      if (entries.some(e => e.isIntersecting)) { researchMap.classList.add('rm-in'); obs.disconnect(); }
-    }, { threshold: 0.25 }).observe(researchMap);
-  }
+  // ── Research overview ──
+  // One set of particles morphs between three pictures: a protein network,
+  // an embedding space with clusters, and cells inspected by an AI agent.
+  (function () {
+    const fig = document.querySelector('.research-viz');
+    if (!fig) return;
+    const canvas = fig.querySelector('canvas');
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    fig.classList.add('rv-on');
+
+    const steps = [...fig.querySelectorAll('.rv-step')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const COLORS = ['#5eead4', '#60a5fa', '#c4b5fd', '#fbbf24'];
+    const RGB = COLORS.map(h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)).join(','));
+    const rgba = (g, a) => 'rgba(' + RGB[g] + ',' + a.toFixed(3) + ')';
+    const G = 4, PER = 26, N = G * PER;      // 4 communities of 26 particles
+    const ACT = 5200, MORPH = 1500;          // ms per picture / per transition
+    const TAU = Math.PI * 2;
+
+    let W = 0, H = 0, dpr = 1, R = 60;
+    let P = [], edges = [], pulses = [], emb = null, cells = [];
+    let act = 0, actStart = 0, started = false, running = false, pausedAt = 0, lastT = 0;
+    let w = [0, 0, 0], wFrom = [0, 0, 0];
+    const trail = [];
+
+    const rng = seed => () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    // Soft glow sprites, one per colour (+ a warm one for signals and the agent)
+    const sprites = COLORS.concat('#ffedd5').map(c => {
+      const sp = document.createElement('canvas'); sp.width = sp.height = 64;
+      const g = sp.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grd.addColorStop(0, c + 'cc'); grd.addColorStop(0.25, c + '55'); grd.addColorStop(1, c + '00');
+      g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+      return sp;
+    });
+
+    // Work out where every particle sits in each of the three pictures
+    function build() {
+      const rand = rng(11), scatter = rng(5);
+      const gauss = () => rand() + rand() + rand() + rand() - 2;
+      const wide = W / H > 1.7;
+      const netC = wide ? [[.14, .46], [.38, .6], [.62, .4], [.86, .56]] : [[.27, .27], [.73, .3], [.28, .72], [.72, .7]];
+      const ew = Math.min(W - 64, H * 2.3), ex = (W - ew) / 2, ey = 30, eh = H - 62;
+      const embC = [[.17, .32], [.41, .72], [.62, .27], [.84, .65]], embA = [0.5, -0.45, 0.9, -0.7];
+      emb = { x: ex, y: ey, w: ew, h: eh, c: embC.map(c => ({ x: ex + c[0] * ew, y: ey + c[1] * eh })) };
+      const cellC = wide ? [[.15, .53], [.385, .46], [.615, .55], [.85, .47]] : [[.27, .27], [.73, .27], [.27, .73], [.73, .73]];
+      R = wide ? Math.min(H * 0.29, W * 0.088) : Math.min(W, H) * 0.19;
+      cells = cellC.map(c => ({ x: c[0] * W, y: c[1] * H }));
+
+      const old = P; P = [];
+      for (let g = 0; g < G; g++) for (let k = 0; k < PER; k++) {
+        const i = g * PER + k;
+        const net = {
+          x: clamp(netC[g][0] * W + gauss() * (wide ? W * 0.075 : W * 0.15), 14, W - 14),
+          y: clamp(netC[g][1] * H + gauss() * (wide ? H * 0.22 : H * 0.14), 14, H - 14)
+        };
+        const sd = Math.min(ew, eh) * 0.125, a = embA[g], gx = gauss() * sd * 1.6, gy = gauss() * sd * 0.9;
+        const em = { x: emb.c[g].x + gx * Math.cos(a) - gy * Math.sin(a), y: emb.c[g].y + gx * Math.sin(a) + gy * Math.cos(a) };
+        let cell, role;
+        if (k < 16) {            // membrane
+          const th = (k / 16) * TAU + rand() * 0.12; role = 0;
+          cell = { x: cells[g].x + Math.cos(th) * R, y: cells[g].y + Math.sin(th) * R };
+        } else if (k < 22) {     // nucleus
+          role = 1;
+          cell = { x: cells[g].x + R * 0.12 + gauss() * R * 0.14, y: cells[g].y - R * 0.06 + gauss() * R * 0.14 };
+        } else {                 // organelles
+          const th = rand() * TAU, rr = R * (0.52 + rand() * 0.24); role = 2;
+          cell = { x: cells[g].x + Math.cos(th) * rr, y: cells[g].y + Math.sin(th) * rr };
+        }
+        const o = old[i], sx = scatter() * W, sy = scatter() * H;
+        P.push({
+          g, f: [net, em, cell], rad: [3, 2.4, role === 1 ? 2.7 : 2.1],
+          phase: rand() * TAU, sp: 0.6 + rand() * 0.8, delay: rand() * 0.3,
+          x: o ? o.x : sx, y: o ? o.y : sy, r: o ? o.r : 2.2, fx: 0, fy: 0, fr: 2.2
+        });
+      }
+
+      // Spread network nodes so they do not overlap
+      const minD = wide ? 22 : 14;
+      for (let it = 0; it < 40; it++) for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+        const a = P[i].f[0], b = P[j].f[0];
+        let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy) || 0.01;
+        if (d < minD) { const m = (minD - d) / 2 / d; dx *= m; dy *= m; a.x -= dx; a.y -= dy; b.x += dx; b.y += dy; }
+      }
+      P.forEach(p => { p.f[0].x = clamp(p.f[0].x, 12, W - 12); p.f[0].y = clamp(p.f[0].y, 12, H - 12); });
+
+      // Edges: each node to its 2 nearest neighbours in the same community, plus a few bridges
+      edges = [];
+      const deg = new Array(N).fill(0), seen = new Set();
+      const dist = (i, j) => Math.hypot(P[i].f[0].x - P[j].f[0].x, P[i].f[0].y - P[j].f[0].y);
+      const add = (i, j, inter) => {
+        const key = i < j ? i + '-' + j : j + '-' + i;
+        if (i === j || seen.has(key)) return;
+        seen.add(key); edges.push({ i, j, inter }); deg[i]++; deg[j]++;
+      };
+      for (let i = 0; i < N; i++) {
+        const same = [];
+        for (let j = 0; j < N; j++) if (j !== i && P[j].g === P[i].g) same.push(j);
+        same.sort((a, b) => dist(i, a) - dist(i, b));
+        add(i, same[0], false); add(i, same[1], false);
+      }
+      (wide ? [[0, 1], [1, 2], [2, 3]] : [[0, 1], [2, 3], [0, 2], [1, 3]]).forEach(([a, b]) => {
+        const cand = [];
+        for (let i = a * PER; i < (a + 1) * PER; i++) for (let j = b * PER; j < (b + 1) * PER; j++) cand.push([dist(i, j), i, j]);
+        cand.sort((x, y) => x[0] - y[0]);
+        const used = new Set(); let n = 0;
+        for (const [, i, j] of cand) {
+          if (used.has(i) || used.has(j)) continue;
+          used.add(i); used.add(j); add(i, j, true);
+          if (++n >= 3) break;
+        }
+      });
+      P.forEach((p, i) => { p.rad[0] = Math.min(1.9 + deg[i] * 0.55, 5.5); });
+      pulses = Array.from({ length: 14 }, () => ({ e: Math.floor(rand() * edges.length), t: rand(), v: 0.35 + rand() * 0.5 }));
+    }
+
+    // Start morphing towards picture `a` from wherever the particles are now
+    function goto(a, now) {
+      P.forEach(p => { p.fx = p.x; p.fy = p.y; p.fr = p.r; });
+      wFrom = w.slice(); act = a; actStart = now; trail.length = 0;
+      steps.forEach((st, k) => {
+        st.classList.toggle('active', k === a);
+        st.setAttribute('aria-pressed', k === a ? 'true' : 'false');
+        st.style.setProperty('--p', 0);
+      });
+    }
+
+    function frame(now) {
+      let local = now - actStart;
+      if (!reduce && local > ACT) { goto((act + 1) % 3, now); local = 0; }
+      const m = reduce ? 1 : clamp(local / MORPH, 0, 1), e = ease(m);
+      for (let k = 0; k < 3; k++) w[k] = wFrom[k] + ((k === act ? 1 : 0) - wFrom[k]) * e;
+      steps[act].style.setProperty('--p', reduce ? 1 : clamp(local / ACT, 0, 1));
+      const t = now * 0.001, amp = reduce ? 0 : 1.2 + w[0] * 1.3;
+      for (const p of P) {
+        const pe = reduce ? 1 : ease(clamp(m * 1.3 - p.delay, 0, 1)), tg = p.f[act];
+        p.x = p.fx + (tg.x - p.fx) * pe + Math.sin(t * p.sp + p.phase) * amp * pe;
+        p.y = p.fy + (tg.y - p.fy) * pe + Math.cos(t * p.sp * 0.9 + p.phase) * amp * pe;
+        p.r = p.fr + (p.rad[act] - p.fr) * pe;
+      }
+      draw(now, local);
+    }
+
+    function draw(now, local) {
+      const dt = Math.min((now - lastT) * 0.001, 0.05); lastT = now;
+      const vis = clamp(w[0] + w[1] + w[2], 0, 1);     // fades everything in on first play
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // Picture 2 extras: axes and soft cluster halos
+      if (w[1] > 0.01) {
+        const x0 = emb.x - 10, y0 = emb.y + emb.h + 8, x1 = emb.x + emb.w + 10, yt = emb.y - 8;
+        ctx.strokeStyle = 'rgba(190,210,240,' + (0.3 * w[1]).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x0, yt); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0);
+        ctx.moveTo(x0 - 4, yt + 6); ctx.lineTo(x0, yt); ctx.lineTo(x0 + 4, yt + 6);
+        ctx.moveTo(x1 - 6, y0 - 4); ctx.lineTo(x1, y0); ctx.lineTo(x1 - 6, y0 + 4);
+        for (let k = 1; k < 8; k++) { const x = x0 + (x1 - x0) * k / 8; ctx.moveTo(x, y0); ctx.lineTo(x, y0 + 4); }
+        for (let k = 1; k < 4; k++) { const y = y0 - (y0 - yt) * k / 4; ctx.moveTo(x0, y); ctx.lineTo(x0 - 4, y); }
+        ctx.stroke();
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.3 * w[1];
+        const hr = Math.min(emb.w, emb.h) * 0.42;
+        emb.c.forEach((c, g) => ctx.drawImage(sprites[g], c.x - hr, c.y - hr, hr * 2, hr * 2));
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      }
+
+      // Picture 3 extras: cell bodies, nuclei, and the agent's scan of one cell at a time
+      let agent = null;
+      if (w[2] > 0.01) {
+        const tA = local - MORPH * 0.8, seg = 900;
+        let cur = -1, u = 0;
+        if (act === 2 && tA > 0 && !reduce) { cur = Math.floor(tA / seg) % G; u = (tA % seg) / seg; }
+        cells.forEach((c, g) => {
+          const on = g === cur && u < 0.5 ? 1 - u / 0.5 : 0;
+          ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, TAU);
+          ctx.fillStyle = rgba(g, (0.07 + 0.1 * on) * w[2]); ctx.fill();
+          ctx.strokeStyle = rgba(g, (0.42 + 0.4 * on) * w[2]); ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.beginPath(); ctx.arc(c.x + R * 0.12, c.y - R * 0.06, R * 0.31, 0, TAU);
+          ctx.fillStyle = rgba(g, 0.17 * w[2]); ctx.fill();
+          if (g === cur && u < 0.5) {
+            const v = u / 0.5;
+            ctx.beginPath(); ctx.arc(c.x, c.y, R * (1.06 + 0.2 * v), 0, TAU);
+            ctx.strokeStyle = 'rgba(255,237,213,' + ((1 - v) * 0.7 * w[2]).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+        });
+        if (cur >= 0) {
+          const a = cells[cur], b = cells[(cur + 1) % G], k = u < 0.5 ? 0 : ease((u - 0.5) / 0.5);
+          const off = { x: -R * 0.28, y: R * 0.34 };
+          agent = { x: a.x + (b.x - a.x) * k + off.x, y: a.y + (b.y - a.y) * k + off.y, a: w[2] * clamp(tA / 300, 0, 1) };
+        }
+      }
+
+      // Picture 1 extras: the network's edges
+      if (w[0] > 0.01) {
+        ctx.lineWidth = 1;
+        for (const ed of edges) {
+          const a = P[ed.i], b = P[ed.j];
+          ctx.strokeStyle = ed.inter ? 'rgba(226,236,250,' + (0.26 * w[0]).toFixed(3) + ')' : rgba(a.g, 0.36 * w[0]);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+
+      // The particles themselves: glow, then a solid core
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.9 * vis;
+      for (const p of P) { const s = p.r * 5.5; ctx.drawImage(sprites[p.g], p.x - s, p.y - s, s * 2, s * 2); }
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = vis;
+      for (const p of P) { ctx.fillStyle = COLORS[p.g]; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
+      ctx.globalAlpha = 1;
+
+      // Signals travelling along the network's edges
+      if (w[0] > 0.05 && !reduce && edges.length) {
+        for (const pu of pulses) {
+          pu.t += pu.v * dt;
+          if (pu.t > 1) { pu.t = 0; pu.e = (pu.e * 7 + 13) % edges.length; }
+          const ed = edges[pu.e], a = P[ed.i], b = P[ed.j];
+          const x = a.x + (b.x - a.x) * pu.t, y = a.y + (b.y - a.y) * pu.t, al = w[0] * Math.sin(pu.t * Math.PI);
+          ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al;
+          ctx.drawImage(sprites[4], x - 8, y - 8, 16, 16);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 1.4, 0, TAU); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // The agent: a bright point that visits each cell, leaving a short trail
+      if (agent) {
+        trail.push({ x: agent.x, y: agent.y }); if (trail.length > 18) trail.shift();
+        ctx.lineCap = 'round';
+        for (let k = 1; k < trail.length; k++) {
+          ctx.strokeStyle = 'rgba(255,237,213,' + (agent.a * 0.5 * k / trail.length).toFixed(3) + ')';
+          ctx.lineWidth = 2.4 * k / trail.length;
+          ctx.beginPath(); ctx.moveTo(trail[k - 1].x, trail[k - 1].y); ctx.lineTo(trail[k].x, trail[k].y); ctx.stroke();
+        }
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = agent.a;
+        ctx.drawImage(sprites[4], agent.x - 20, agent.y - 20, 40, 40);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#fff7ed'; ctx.beginPath(); ctx.arc(agent.x, agent.y, 3.4, 0, TAU); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function resize() {
+      const r = canvas.getBoundingClientRect(), nw = Math.round(r.width), nh = Math.round(r.height);
+      if (!nw || !nh || (nw === W && nh === H)) return;
+      W = nw; H = nh; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      build();
+      if (started) { goto(act, performance.now()); if (!running) frame(performance.now()); }
+    }
+
+    function tick(now) { if (!running) return; frame(now); requestAnimationFrame(tick); }
+    function play() {
+      if (running) return;
+      const now = performance.now();
+      if (!started) { started = true; goto(0, now); } else { actStart += now - pausedAt; }
+      lastT = now;
+      if (reduce) { frame(now); return; }
+      running = true; requestAnimationFrame(tick);
+    }
+    function pause() { if (running) { running = false; pausedAt = performance.now(); } }
+
+    steps.forEach((st, k) => st.addEventListener('click', () => {
+      if (!started) { started = true; }
+      const now = performance.now();
+      goto(k, now);
+      if (!running) frame(now);
+    }));
+
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? play() : pause()), { threshold: 0.15 }).observe(fig);
+    } else play();
+  })();
 
   // Click a thumbnail to view the full figure
   const viewer = document.getElementById('viewer');
