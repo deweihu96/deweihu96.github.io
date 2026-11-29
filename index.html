@@ -201,17 +201,6 @@
     }
     .pub-thumb:hover::after, .pub-thumb:focus-visible::after { opacity: 1; }
     .pub-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .pub-thumb.placeholder {
-      cursor: default;
-      background: linear-gradient(135deg, #f3f6fa 0%, #e8eef6 100%);
-      color: var(--faint);
-      flex-direction: column;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-    }
-    .pub-thumb.placeholder svg { width: 28px; height: 28px; fill: #b4bfcf; }
-    .pub-thumb.placeholder::after { display: none; }
 
     .pub-body { display: flex; flex-direction: column; min-width: 0; padding: 0.15rem 0; }
     .pub-title {
@@ -498,10 +487,9 @@
       </article>
 
       <article class="pub">
-        <div class="pub-thumb placeholder" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#i-doc"/></svg>
-          bioRxiv preprint
-        </div>
+        <button class="pub-thumb" type="button" data-full="images/papers/tf-cooperativity.webp" data-caption="Figure 1 — Genome-wide rules of transcription factor cooperativity revealed through in silico binding site ablation" data-link="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" aria-label="Enlarge figure: TF cooperativity Figure 1">
+          <img src="images/papers/tf-cooperativity-thumb.webp" alt="Figure 1a: Deep-CompARE modeling of regulatory activity, in silico ablation, regulatory syntax and TF cooperativity" width="640" height="214" loading="lazy" />
+        </button>
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://www.biorxiv.org/content/10.1101/2025.06.19.660093" target="_blank" rel="noopener">Genome-wide rules of transcription factor cooperativity revealed through in silico binding site ablation</a></h3>
           <p class="pub-authors">He X, Einarsson H, Páleníková P, Rennie S, <strong>Hu D</strong>, Cui R, Vaagensø C, Lage K, Krautz R, Andersson R.</p>
