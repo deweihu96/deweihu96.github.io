@@ -257,37 +257,21 @@
     .pub-link:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
     .pub-link svg.icon { width: 12px; height: 12px; }
 
-    /* ── Experience & Education timelines ── */
-    .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; }
-    .timeline { list-style: none; position: relative; }
-    .timeline li { position: relative; padding: 0 0 1.5rem 1.6rem; }
-    .timeline li:last-child { padding-bottom: 0; }
-    .timeline li::before {
-      content: "";
-      position: absolute;
-      left: 4px;
-      top: 0.55rem;
-      bottom: -0.55rem;
-      width: 1px;
-      background: var(--line);
+    /* ── Education & Experience: two-column grid ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .entry-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.2rem;
+      padding: 0.75rem 1rem;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
     }
-    .timeline li:last-child::before { display: none; }
-    .timeline li::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.4rem;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 2px solid #a9b6c8;
-    }
-    .timeline li.current::after { border-color: var(--accent); background: var(--accent); }
-    .tl-date { font-size: 0.78rem; font-weight: 600; color: var(--faint); letter-spacing: 0.02em; }
-    .timeline h3 { font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.4; margin-top: 0.1rem; }
-    .tl-org { font-size: 0.9rem; color: var(--text); }
-    .tl-detail { font-size: 0.82rem; color: var(--muted); }
+    .entry-item h3 { font-size: 0.88rem; font-weight: 700; color: #0f2d56; }
+    .entry-item .sub { font-size: 0.8rem; color: #4a5568; font-style: italic; }
+    .entry-item .meta { font-size: 0.73rem; color: #a0aec0; margin-top: 0.25rem; }
 
     /* ── Footer ── */
     footer {
@@ -354,9 +338,10 @@
 
     /* ── Responsive ── */
     @media (max-width: 860px) {
-      .split { grid-template-columns: 1fr; gap: 0; }
-      .split > section + section { padding-top: 2.5rem; }
       .pub { grid-template-columns: 220px 1fr; gap: 1.2rem; }
+    }
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .nav-inner { padding: 0 16px; }
@@ -395,8 +380,8 @@
     <div class="nav-sections">
       <a href="#about">About</a>
       <a href="#publications">Publications</a>
-      <a href="#work">Experience</a>
       <a href="#education">Education</a>
+      <a href="#work">Experience</a>
     </div>
   </div>
 </nav>
@@ -546,71 +531,86 @@
     </div>
   </section>
 
-  <div class="split">
+  <!-- Education -->
+  <section id="education">
+    <div class="section-head"><h2>Education</h2></div>
+    <div class="two-col">
 
-    <!-- Experience -->
-    <section id="work">
-      <div class="section-head"><h2>Experience</h2></div>
-      <ul class="timeline">
-        <li class="current">
-          <div class="tl-date">Nov 2026 – Present</div>
+      <div class="entry-item">
+        <div>
+          <h3>University of Copenhagen</h3>
+          <div class="sub">PhD in Bioinformatics &amp; Network Biology</div>
+          <div class="sub" style="font-style:normal;color:#718096;font-size:0.76rem;">NNF Center for Protein Research / CBMR</div>
+        </div>
+        <div class="meta">2022 – 2026 · Copenhagen, Denmark</div>
+      </div>
+
+      <div class="entry-item">
+        <div>
+          <h3>University of Copenhagen</h3>
+          <div class="sub">MSc in Bioinformatics</div>
+        </div>
+        <div class="meta">2019 – 2021 · Copenhagen, Denmark</div>
+      </div>
+
+      <div class="entry-item">
+        <div>
+          <h3>Southwest University of Science and Technology</h3>
+          <div class="sub">BSc in Biotechnology</div>
+        </div>
+        <div class="meta">2015 – 2019 · Mianyang, China</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Work Experience -->
+  <section id="work">
+    <div class="section-head"><h2>Experience</h2></div>
+    <div class="two-col">
+
+      <div class="entry-item">
+        <div>
           <h3>Postdoc</h3>
-          <div class="tl-org">NNF Center for Basic Metabolic Research, University of Copenhagen</div>
-          <div class="tl-detail">Copenhagen, Denmark</div>
-        </li>
-        <li>
-          <div class="tl-date">Sep 2024 – Aug 2026</div>
+          <div class="sub">NNF Center for Basic Metabolic Research, University of Copenhagen</div>
+        </div>
+        <div class="meta">Nov 2026 – Present · Copenhagen, Denmark</div>
+      </div>
+
+      <div class="entry-item">
+        <div>
           <h3>PhD Fellow</h3>
-          <div class="tl-org">NNF Center for Basic Metabolic Research, University of Copenhagen</div>
-          <div class="tl-detail">Copenhagen, Denmark</div>
-        </li>
-        <li>
-          <div class="tl-date">May – Aug 2025</div>
+          <div class="sub">NNF Center for Basic Metabolic Research, University of Copenhagen</div>
+        </div>
+        <div class="meta">Sep 2024 – Aug 2026 · Copenhagen, Denmark</div>
+      </div>
+
+      <div class="entry-item">
+        <div>
           <h3>Visiting PhD Student</h3>
-          <div class="tl-org">ZS Discovery (ZS Associates)</div>
-          <div class="tl-detail">Kongens Lyngby, Denmark</div>
-        </li>
-        <li>
-          <div class="tl-date">Aug 2022 – Dec 2024</div>
+          <div class="sub">ZS Discovery (ZS Associates)</div>
+        </div>
+        <div class="meta">May – Aug 2025 · Kongens Lyngby, Denmark</div>
+      </div>
+
+      <div class="entry-item">
+        <div>
           <h3>PhD Fellow</h3>
-          <div class="tl-org">NNF Center for Protein Research, University of Copenhagen</div>
-          <div class="tl-detail">Copenhagen, Denmark</div>
-        </li>
-        <li>
-          <div class="tl-date">Aug 2021 – Jun 2022</div>
+          <div class="sub">NNF Center for Protein Research, University of Copenhagen</div>
+        </div>
+        <div class="meta">Aug 2022 – Dec 2024 · Copenhagen, Denmark</div>
+      </div>
+
+      <div class="entry-item">
+        <div>
           <h3>Bioinformatics Engineer</h3>
-          <div class="tl-org">BioMap (BioMap Intelligent Technology Co., Ltd.)</div>
-          <div class="tl-detail">Beijing, China</div>
-        </li>
-      </ul>
-    </section>
+          <div class="sub">BioMap (BioMap Intelligent Technology Co., Ltd.)</div>
+        </div>
+        <div class="meta">Aug 2021 – Jun 2022 · Beijing, China</div>
+      </div>
 
-    <!-- Education -->
-    <section id="education">
-      <div class="section-head"><h2>Education</h2></div>
-      <ul class="timeline">
-        <li>
-          <div class="tl-date">2022 – 2026</div>
-          <h3>PhD in Bioinformatics &amp; Network Biology</h3>
-          <div class="tl-org">University of Copenhagen</div>
-          <div class="tl-detail">NNF Center for Protein Research / CBMR · Copenhagen, Denmark</div>
-        </li>
-        <li>
-          <div class="tl-date">2019 – 2021</div>
-          <h3>MSc in Bioinformatics</h3>
-          <div class="tl-org">University of Copenhagen</div>
-          <div class="tl-detail">Copenhagen, Denmark</div>
-        </li>
-        <li>
-          <div class="tl-date">2015 – 2019</div>
-          <h3>BSc in Biotechnology</h3>
-          <div class="tl-org">Southwest University of Science and Technology</div>
-          <div class="tl-detail">Mianyang, China</div>
-        </li>
-      </ul>
-    </section>
-
-  </div>
+    </div>
+  </section>
 
   <footer>
     <span>Dewei Hu · Copenhagen, Denmark · 2026</span>
