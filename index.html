@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dewei Hu</title>
+  <title>Dewei Hu (胡得伟)</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="description" content="Dewei Hu — Postdoc in AI agents &amp; single-cell foundation models for obesity, University of Copenhagen." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&text=%E8%83%A1%E5%BE%97%E4%BC%9F&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ink: #10233f;
@@ -138,6 +141,7 @@
       color: var(--ink);
       letter-spacing: -0.01em;
     }
+    .namecard h1 .zh { font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; }
     .namecard-titles { margin-top: 8px; font-size: var(--fs-main); line-height: 1.6; color: var(--text); }
     .namecard-titles a { color: inherit; }
     .namecard-titles a:hover { color: var(--accent); }
@@ -363,7 +367,10 @@
     @media (max-width: 640px) {
       .nav-inner { padding: 0 16px; }
       .nav-name { font-size: 1rem; }
-      .nav-sections a { padding: 0.3rem 0.45rem; font-size: 0.8rem; }
+      .nav-inner { gap: 0.5rem; }
+      .nav-sections { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .nav-sections::-webkit-scrollbar { display: none; }
+      .nav-sections a { padding: 0.3rem 0.3rem; font-size: 12px; white-space: nowrap; }
       .page { padding: 0 16px 3rem; }
       section { padding-top: 1.75rem; }
       .page > section:first-child { padding-top: 1.5rem; }
@@ -382,7 +389,7 @@
       .rv-step + .rv-step { border-left: 0; border-top: 1px solid var(--line); }
       .cv-list li { grid-template-columns: 1fr auto; grid-template-areas: "date loc" "text text"; padding: 6px 0; }
     }
-    @media (max-width: 400px) {
+    @media (max-width: 520px) {
       .nav-name { display: none; }
       .nav-sections { margin-left: auto; }
     }
@@ -405,6 +412,7 @@
     <div class="nav-sections">
       <a href="#about">About</a>
       <a href="#publications">Publications</a>
+      <a href="#competitions">Competitions</a>
       <a href="#education">Education</a>
       <a href="#work">Experience</a>
     </div>
@@ -415,7 +423,7 @@
   <div class="namecard">
     <img class="namecard-photo" src="dewei-photo.png" alt="Portrait of Dewei Hu" />
     <div>
-      <h1>Dewei Hu, PhD</h1>
+      <h1>Dewei Hu (<span class="zh" lang="zh-Hans">胡得伟</span>), PhD</h1>
       <p class="namecard-titles">
         Postdoctoral Researcher @ University of Copenhagen<br />
         <a href="https://cbmr.ku.dk/" target="_blank" rel="noopener">Novo Nordisk Foundation Center for Basic Metabolic Research</a>
@@ -568,6 +576,73 @@
     </div>
   </section>
 
+  <!-- Competitions -->
+  <section id="competitions">
+    <div class="section-head">
+      <h2>Competitions</h2>
+      <span class="section-note">results link to the official pages · click a screenshot to enlarge</span>
+    </div>
+    <div class="pub-list">
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/competitions/vcc2026.webp" data-caption="Final ranking — Virtual Cell Challenge 2026 (Arc Institute, 19 November 2026)" data-link="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up" data-link-label="Official results →" aria-label="Enlarge: Virtual Cell Challenge 2026 final ranking">
+          <img src="images/competitions/vcc2026-thumb.webp" alt="Final ranking table of the Virtual Cell Challenge 2026, with C-team in 5th place" width="640" height="292" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up" target="_blank" rel="noopener">Virtual Cell Challenge 2026</a></h3>
+          <p class="pub-authors">Arc Institute · Team <strong>C-team</strong> · Predicting the transcriptional response to 300 CRISPRi knockdowns in three cell lines, given only their unperturbed control cells.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up" target="_blank" rel="noopener">Official results</a>] [<a href="https://virtualcellchallenge.org/" target="_blank" rel="noopener">Challenge</a>]</span>
+            <span class="pub-venue">5th place of 805 teams</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/competitions/obesity-crunch1.webp" data-caption="Official CrunchDAO leaderboard — Obesity ML Competition, Crunch 1" data-link="https://hub.crunchdao.com/competitions/broad-obesity-1/leaderboard" data-link-label="Leaderboard →" aria-label="Enlarge: Obesity ML Competition Crunch 1 leaderboard">
+          <img src="images/competitions/obesity-crunch1-thumb.webp" alt="CrunchDAO leaderboard for Crunch 1 showing team cbmr-multimodal in 3rd place" width="640" height="336" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://hub.crunchdao.com/competitions/broad-obesity-1" target="_blank" rel="noopener">Obesity ML Competition · Crunch 1: single-gene knockdowns</a></h3>
+          <p class="pub-authors">Schmidt Center at the Broad Institute &amp; CrunchDAO · Team <strong>cbmr-multimodal</strong> · Predicting how differentiating fat cells respond, at single-cell resolution, to knockdowns of single genes that were held out from training.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://hub.crunchdao.com/competitions/broad-obesity-1/leaderboard" target="_blank" rel="noopener">Leaderboard</a>] [<a href="https://docs.crunchdao.com/competitions/competitions/broad-obesity/crunch-1" target="_blank" rel="noopener">Task</a>]</span>
+            <span class="pub-venue">3rd place · MMD leaderboard</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/competitions/obesity-crunch2.webp" data-caption="Official CrunchDAO leaderboard — Obesity ML Competition, Crunch 2" data-link="https://hub.crunchdao.com/competitions/broad-obesity-2/leaderboard" data-link-label="Leaderboard →" aria-label="Enlarge: Obesity ML Competition Crunch 2 leaderboard">
+          <img src="images/competitions/obesity-crunch2-thumb.webp" alt="CrunchDAO leaderboard for Crunch 2 showing team cbmr-multimodal in 8th place" width="640" height="239" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://hub.crunchdao.com/competitions/broad-obesity-2" target="_blank" rel="noopener">Obesity ML Competition · Crunch 2: double-gene knockdowns</a></h3>
+          <p class="pub-authors">Schmidt Center at the Broad Institute &amp; CrunchDAO · Team <strong>cbmr-multimodal</strong> · Predicting the single-cell response to knocking down two genes at once, for gene pairs that were held out from training.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://hub.crunchdao.com/competitions/broad-obesity-2/leaderboard" target="_blank" rel="noopener">Leaderboard</a>] [<a href="https://docs.crunchdao.com/competitions/competitions/broad-obesity/crunch-2" target="_blank" rel="noopener">Task</a>]</span>
+            <span class="pub-venue">8th place · MMD leaderboard</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <button class="pub-thumb" type="button" data-full="images/competitions/obesity-crunch3.webp" data-caption="Official CrunchDAO leaderboard — Obesity ML Competition, Crunch 3" data-link="https://hub.crunchdao.com/competitions/broad-obesity-3/leaderboard" data-link-label="Leaderboard →" aria-label="Enlarge: Obesity ML Competition Crunch 3 leaderboard">
+          <img src="images/competitions/obesity-crunch3-thumb.webp" alt="CrunchDAO leaderboard for Crunch 3 showing team cbmr-multimodal in 2nd place" width="640" height="217" loading="lazy" />
+        </button>
+        <div class="pub-body">
+          <h3 class="pub-title"><a href="https://hub.crunchdao.com/competitions/broad-obesity-3" target="_blank" rel="noopener">Obesity ML Competition · Crunch 3: proposing knockdown combinations</a></h3>
+          <p class="pub-authors">Schmidt Center at the Broad Institute &amp; CrunchDAO · Team <strong>cbmr-multimodal</strong> · Proposing pairs of genes whose joint knockdown should shift fat cells from storing energy to burning it; the top-ranked pairs are tested in the lab.</p>
+          <div class="pub-footer">
+            <span class="pub-links">[<a href="https://hub.crunchdao.com/competitions/broad-obesity-3/leaderboard" target="_blank" rel="noopener">Leaderboard</a>] [<a href="https://docs.crunchdao.com/competitions/competitions/broad-obesity/crunch-3" target="_blank" rel="noopener">Task</a>]</span>
+            <span class="pub-venue">2nd place · peer review</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
   <!-- Education -->
   <section id="education">
     <div class="section-head"><h2>Education</h2></div>
@@ -613,6 +688,8 @@
     entries.forEach(e => {
       if (e.isIntersecting) {
         navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        const bar = document.querySelector('.nav-sections'), on = bar.querySelector('a.active');
+        if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: on.offsetLeft - bar.offsetLeft - 16, behavior: 'smooth' });
       }
     });
   }, { rootMargin: '-20% 0px -70% 0px' });
@@ -912,6 +989,7 @@
       viewerImg.alt = btn.querySelector('img').alt;
       viewerCaption.textContent = btn.dataset.caption;
       viewerLink.href = btn.dataset.link;
+      viewerLink.textContent = btn.dataset.linkLabel || 'Open paper →';
       viewer.showModal();
     });
   });
