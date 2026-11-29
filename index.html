@@ -111,7 +111,7 @@
       padding: 32px 24px;
     }
     .namecard {
-      max-width: 620px;
+      max-width: 700px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -139,6 +139,8 @@
       letter-spacing: -0.01em;
     }
     .namecard-titles { margin-top: 8px; font-size: var(--fs-main); line-height: 1.6; color: var(--text); }
+    .namecard-titles a { color: inherit; }
+    .namecard-titles a:hover { color: var(--accent); }
     .namecard-links { display: flex; gap: 10px; margin-top: 14px; }
     .namecard-links a {
       display: inline-flex;
@@ -158,15 +160,77 @@
     /* ── About ── */
     .about-body p { font-size: var(--fs-main); line-height: 1.7; }
     .about-body p + p { margin-top: 0.8rem; }
-    .interests { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
-    .interests span {
-      font-size: var(--fs-meta);
-      font-weight: 500;
-      color: var(--ink);
-      background: var(--bg-soft);
+
+    /* ── Research overview figure ── */
+    .research-map {
+      margin-top: 1.25rem;
+      padding: 18px;
+      background: linear-gradient(180deg, #f7f9fc 0%, #f1f5fa 100%);
       border: 1px solid var(--line);
-      padding: 0.2rem 0.7rem;
+      border-radius: 14px;
+    }
+    .rm-flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: stretch; }
+    .rm-stage {
+      --c: var(--accent);
+      --c-soft: var(--accent-soft);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--c);
+      border-radius: 12px;
+      padding: 14px 16px 16px;
+    }
+    .rm-data  { --c: #0f766e; --c-soft: #e3f3f0; }
+    .rm-model { --c: #1e6fb5; --c-soft: #e7f0fb; }
+    .rm-bio   { --c: #c2410c; --c-soft: #fdeee4; }
+    .rm-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .rm-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--c-soft);
+      color: var(--c);
+    }
+    .rm-icon svg { width: 20px; height: 20px; }
+    .rm-head h3 { font-size: var(--fs-main); font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .rm-stage ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .rm-stage li { position: relative; padding-left: 16px; font-size: var(--fs-sub); line-height: 1.4; color: var(--text); }
+    .rm-stage li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 0.42em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c);
+      opacity: 0.45;
+    }
+    .rm-stage li.now { font-weight: 600; color: var(--ink); }
+    .rm-stage li.now::before { opacity: 1; box-shadow: 0 0 0 3px var(--c-soft); }
+    .rm-arrow { display: grid; place-items: center; color: #9aa8bb; }
+    .rm-arrow svg { width: 20px; height: 20px; }
+    .rm-focus {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: var(--fs-sub);
+      font-weight: 500;
+    }
+    .rm-focus-label {
+      font-size: var(--fs-meta);
+      font-weight: 600;
+      padding: 1px 10px;
       border-radius: 999px;
+      background: rgba(255,255,255,0.15);
     }
 
     /* ── Publications ── */
@@ -340,6 +404,10 @@
       .pub:hover { transform: none; }
       .pub-venue { margin-left: 0; text-align: left; }
       .section-head { flex-direction: column; gap: 0.2rem; }
+      .rm-flow { grid-template-columns: 1fr; }
+      .rm-arrow { height: 26px; }
+      .rm-arrow svg { transform: rotate(90deg); }
+      .research-map { padding: 12px; }
       .cv-list li { grid-template-columns: 1fr auto; grid-template-areas: "date loc" "text text"; padding: 6px 0; }
     }
     @media (max-width: 400px) {
@@ -376,7 +444,10 @@
     <img class="namecard-photo" src="dewei-photo.png" alt="Portrait of Dewei Hu" />
     <div>
       <h1>Dewei Hu, PhD</h1>
-      <p class="namecard-titles">Postdoctoral Researcher @ University of Copenhagen</p>
+      <p class="namecard-titles">
+        Postdoctoral Researcher @ University of Copenhagen<br />
+        <a href="https://cbmr.ku.dk/" target="_blank" rel="noopener">Novo Nordisk Foundation Center for Basic Metabolic Research</a>
+      </p>
       <div class="namecard-links">
         <a href="mailto:dewei.hu@sund.ku.dk" title="dewei.hu@sund.ku.dk" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
         <a href="https://github.com/deweihu96" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
@@ -394,10 +465,11 @@
     <div class="section-head"><h2>About</h2></div>
     <div class="about-body">
       <p>
-        I am a postdoc working with
+        I am a postdoc at the <a href="https://cbmr.ku.dk/" target="_blank" rel="noopener">Novo Nordisk Foundation Center for Basic Metabolic Research</a>,
+        University of Copenhagen, working with
         <a href="https://scholar.google.com/citations?user=fh52UsQAAAAJ&hl=da" target="_blank" rel="noopener">Simon Rasmussen</a> and
-        <a href="https://scholar.google.com/citations?user=S-ZRIq4AAAAJ&hl=en" target="_blank" rel="noopener">Tune Pers</a>,
-        where we work on <strong>AI agents and single-cell foundation models for obesity</strong>.
+        <a href="https://scholar.google.com/citations?user=S-ZRIq4AAAAJ&hl=en" target="_blank" rel="noopener">Tune Pers</a>
+        on <strong>AI agents and single-cell foundation models for obesity</strong>.
       </p>
       <p>
         Before that, I did my PhD in Bioinformatics &amp; Network Biology with Simon Rasmussen and
@@ -407,13 +479,52 @@
         and building cross-species protein embeddings on the <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> database.
       </p>
     </div>
-    <div class="interests" aria-label="Research interests">
-      <span>AI agents</span>
-      <span>Single-cell foundation models</span>
-      <span>Network biology</span>
-      <span>Multi-omics integration</span>
-      <span>Representation learning</span>
-    </div>
+    <figure class="research-map" aria-label="Overview of my research">
+      <div class="rm-flow">
+        <div class="rm-stage rm-data">
+          <div class="rm-head">
+            <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6.2l7 .6M7.2 8.2l3.6 7.5M16.8 9.3l-3.6 6.4"/></svg></span>
+            <h3>Biological data</h3>
+          </div>
+          <ul>
+            <li>Protein interaction networks (STRING)</li>
+            <li>Proteomics &amp; metabolomics at population scale</li>
+            <li>Disease omics: GWAS, RNA-seq</li>
+            <li class="now">Single-cell &amp; perturbation data</li>
+          </ul>
+        </div>
+        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="rm-stage rm-model">
+          <div class="rm-head">
+            <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
+            <h3>AI &amp; representation learning</h3>
+          </div>
+          <ul>
+            <li>Network &amp; cross-species protein embeddings</li>
+            <li>Contrastive alignment across omics</li>
+            <li class="now">Single-cell foundation models</li>
+            <li class="now">AI agents</li>
+          </ul>
+        </div>
+        <div class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="rm-stage rm-bio">
+          <div class="rm-head">
+            <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 6-8 10.6-8 10.6z"/><path d="M7.5 12.5h2.5l1.2-2.5 2 4.5 1.3-2h2"/></svg></span>
+            <h3>Biology &amp; medicine</h3>
+          </div>
+          <ul>
+            <li>Disease gene maps</li>
+            <li>Disease risk prediction</li>
+            <li>Perturbation response prediction</li>
+            <li class="now">Obesity &amp; metabolic disease</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption class="rm-focus">
+        <span class="rm-focus-label">Current focus</span>
+        <span>AI agents and single-cell foundation models for obesity</span>
+      </figcaption>
+    </figure>
   </section>
 
   <!-- Publications -->
